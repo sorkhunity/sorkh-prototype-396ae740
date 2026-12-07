@@ -1,3 +1,4 @@
+import OrganizationServices from "./components/OrganizationServices";
 import React, { useState, useEffect } from 'react';
 import { 
   Sparkles, BookOpen, Layers, Bookmark, Crown, Flame, 
@@ -157,7 +158,8 @@ export default function App() {
           </div>
 
         </div>
-      </header>
+      <OrganizationServices business={"پلتفرم ساخت پرامپت برای ساخت تصویر با هو"} />
+</header>
 
       {/* Main Container */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-8 space-y-8">
