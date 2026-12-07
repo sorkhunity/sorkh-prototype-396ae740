@@ -1,163 +1,86 @@
-import { Course, PromptItem, UserProfile, PricingPlan } from '../types';
+export interface Course {
+  id: string;
+  title: string;
+  description: string;
+  coverImage: string;
+  progress: number;
+  totalLessons: number;
+  completedLessons: number;
+  category: string; // ascii snake_case key
+  duration: string;
+  lessonsCount?: number;
+}
 
-export const INITIAL_USER: UserProfile = {
-  id: 'rahil_isfahan_16',
-  name: 'راحیل',
-  city: 'اصفهان',
-  streak: 7,
-  plan: 'pro',
-  daily_prompts_used: 12,
-  daily_limit: 50,
-  avatar_url: '/__l5e/assets-v1/459d47c5-f16d-4fab-a010-5ab0d6e5f8eb/prototype-education.jpg',
+export const CATEGORY_LABELS: Record<string, string> = {
+  fashion_style: 'مد و استایل گوچی',
+  digital_art: 'هنر دیجیتال فانتزی',
+  story_writing: 'داستان‌نویسی خلاق',
+  game_design: 'طراحی بازی و انیمه',
+  ai_basics: 'مبانی هوش مصنوعی'
 };
 
-export const INITIAL_PROMPTS: PromptItem[] = [
+export const initialCourses: Course[] = [
   {
-    id: 'p-1',
-    raw_idea: 'گربه با لباس گوچی در اصفهان',
-    english_prompt: 'A cute fluffy Persian cat wearing a luxurious Gucci silk jacket and designer sunglasses, sitting gracefully by the historic Si-o-se-pol bridge in Isfahan at sunset, cinematic golden hour lighting, hyper-realistic, 8k resolution, photorealistic masterpiece',
-    tags: ['گربه', 'گوچی', 'اصفهان', 'سینمایی', 'لوکس'],
-    style: 'photorealistic',
-    created_at: new Date(Date.now() - 3600000 * 4).toISOString(),
+    id: 'course-1',
+    title: 'جادوی پرامپت‌نویسی برای مد و فشن گوچی',
+    description: 'یاد بگیرید چطور برای طراحی لباس‌های مدرن و شیک پرامپت‌های بی‌نقص بنویسید.',
+    coverImage: '/__l5e/assets-v1/223c68d9-64db-4c3c-a572-34b853d2ec54/prototype-commerce.jpg',
+    progress: 75,
+    totalLessons: 4,
+    completedLessons: 3,
+    category: 'fashion_style',
+    duration: '۱۲ دقیقه',
+    lessonsCount: 4
   },
   {
-    id: 'p-2',
-    raw_idea: 'پسر نوجوان در اتاق سایبرپانک با نور نئون بنفش',
-    english_prompt: 'A 16-year-old teen gamer sitting in a futuristic cyber-punk bedroom with glowing purple and cyan neon lights, multiple holographic monitors showing code and AI art, wearing stylish streetwear hoodie, masterpiece, vibrant contrast',
-    tags: ['سایبرپانک', 'گیمر', 'نئون', 'اتاق آینده‌نگر'],
-    style: 'digital_art',
-    created_at: new Date(Date.now() - 3600000 * 24).toISOString(),
+    id: 'course-2',
+    title: 'خلق دنیای انیمه و قهرمانان فانتزی',
+    description: 'رازهای ساخت شخصیت‌های کارتونی جذاب و محیط‌های رویایی با هوش مصنوعی.',
+    coverImage: '/__l5e/assets-v1/d020c4ee-6d67-45a9-9b78-5888ba632b03/prototype-gaming.jpg',
+    progress: 30,
+    totalLessons: 5,
+    completedLessons: 2,
+    category: 'game_design',
+    duration: '۱۸ دقیقه',
+    lessonsCount: 5
   },
+  {
+    id: 'course-3',
+    title: 'داستان‌نویسی جادویی با همراهی هوش مصنوعی',
+    description: 'چگونه ایده‌های ذهنی‌تان را به داستان‌های کوتاه هیجان‌انگیز تبدیل کنید.',
+    coverImage: '/__l5e/assets-v1/459d47c5-f16d-4fab-a010-5ab0d6e5f8eb/prototype-education.jpg',
+    progress: 0,
+    totalLessons: 6,
+    completedLessons: 0,
+    category: 'story_writing',
+    duration: '۲۵ دقیقه',
+    lessonsCount: 6
+  }
 ];
 
-export const MOCK_COURSES: Course[] = [
+export const initialPrompts = [
   {
-    id: 'c-1',
-    title: 'مبانی مهندسی پرامپت از صفر تا صد',
-    description: 'چگونه با هوش مصنوعی حرف بزنیم تا دقیقاً همان چیزی را که در ذهن داریم بسازد.',
-    cover_url: '/__l5e/assets-v1/459d47c5-f16d-4fab-a010-5ab0d6e5f8eb/prototype-education.jpg',
-    progress: 80,
-    category: 'beginner',
-    lessons: [
-      {
-        id: 'l-1',
-        title: '۱. جادوی کلمات کلیدی و صفت‌های توصیفی',
-        duration: '۲ دقیقه',
-        content: 'در این درس می‌آموزید که چطور به جای جملات گنگ، از صفت‌های کلیدی دقیق (مثل cinematic lighting, 8k, hyper-detailed) استفاده کنید تا هوش مصنوعی تصاویر خیره‌کننده تولید کند.',
-        checklist: [
-          { id: 'cl-1', text: 'آشنایی با ساختار سه‌بخشی پرامپت (سوژه + جزئیات + سبک)', completed: true },
-          { id: 'cl-2', text: 'تمرین انتخاب صفت‌های نورپردازی', completed: true },
-          { id: 'cl-3', text: 'تست یک پرامپت نمونه در جادوگر', completed: true },
-        ],
-        completed: true,
-      },
-      {
-        id: 'l-2',
-        title: '۲. تکنیک‌های پیشرفته وزن‌دهی به کلمات',
-        duration: '۳ دقیقه',
-        content: 'چگونه به بخش‌های مهم پرامپت اهمیت بیشتری بدهیم و نویزها را حذف کنیم.',
-        checklist: [
-          { id: 'cl-4', text: 'درک مفهوم وزن کلمات در Midjourney و DALL-E', completed: true },
-          { id: 'cl-5', text: 'جلوگیری از خطاهای رایج تولید دست و صورت', completed: true },
-        ],
-        completed: true,
-      },
-    ],
+    id: 'prompt-1',
+    rawIdea: 'یک گربه فضایی با کلاه‌کاسکت نئونی در کهکشان بنفش',
+    englishPrompt: 'A cute cosmic cat wearing a neon glowing astronaut helmet, sitting on a glowing asteroid, floating in a vibrant purple nebula, digital art style, highly detailed --ar 16:9 --v 6.0',
+    tags: ['فانتزی', 'گربه', 'فضایی'],
+    category: 'game_design',
+    createdAt: 'دیروز'
   },
   {
-    id: 'c-2',
-    title: 'طراحی استایل مد و فشن دیجیتال با AI',
-    description: 'ترکیب استایل‌های مدرن خیابانی و برندهای لوکس با پرامپت‌های خلاقانه.',
-    cover_url: '/__l5e/assets-v1/223c68d9-64db-4c3c-a572-34b853d2ec54/prototype-commerce.jpg',
-    progress: 45,
-    category: 'intermediate',
-    lessons: [
-      {
-        id: 'l-3',
-        title: '۱. آشنایی با سبک‌های لباس و اکسسوری در پرامپت',
-        duration: '۲ دقیقه',
-        content: 'چگونه نام برندهای معروف، الگوهای پارچه (silk, velvet) و استایل‌های خیابانی (streetwear) را وارد پرامپت کنید.',
-        checklist: [
-          { id: 'cl-6', text: 'لیست کلمات کلیدی فشن', completed: true },
-          { id: 'cl-7', text: 'ساخت پرامپت پوشش مدل با عینک آفتابی', completed: false },
-        ],
-        completed: false,
-      },
-    ],
+    id: 'prompt-2',
+    rawIdea: 'کفش کتانی اسپرت مدرن با گل‌های رز دیجیتال روی آن',
+    englishPrompt: 'Futuristic cyberpunk sneakers with glowing holographic roses embroidered on the side, neon lighting, dark studio background, cinematic product photography --v 6.0',
+    tags: ['فشن', 'کتانی', 'گوچی'],
+    category: 'fashion_style',
+    createdAt: '۳ روز پیش'
   },
   {
-    id: 'c-3',
-    title: 'تولید محتوا و داستان‌سرایی تصویری',
-    description: 'ساخت کمیک، استوری‌پانل و کاراکترهای ثابت برای داستان‌های شخصی.',
-    cover_url: '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg',
-    progress: 10,
-    category: 'advanced',
-    lessons: [
-      {
-        id: 'l-4',
-        title: '۱. ثابت نگه داشتن چهره کاراکتر در چند تصویر',
-        duration: '۳ دقیقه',
-        content: 'رازهای حرفه‌ای برای حفظ ثبات هویت کاراکتر در سناریوهای مختلف.',
-        checklist: [
-          { id: 'cl-8', text: 'استفاده از کدهای ثبات کاراکتر', completed: false },
-          { id: 'cl-9', text: 'تمرین سناریونویسی تصویری', completed: false },
-        ],
-        completed: false,
-      },
-    ],
-  },
-];
-
-export const PRICING_PLANS: PricingPlan[] = [
-  {
-    id: 'free',
-    name: 'رایگان',
-    price: 0,
-    period: 'همیشگی',
-    description: 'مناسب برای شروع و آشنایی با دنیای پرامپت‌نویسی',
-    features: [
-      '۵ پرامپت هوشمند در روز',
-      'دسترسی به مینی‌درس‌های سطح مقدماتی',
-      'ذخیره تا ۲۰ پرامپت در گالری',
-    ],
-  },
-  {
-    id: 'pro',
-    name: 'حرفه‌ای پرو',
-    price: 299000,
-    period: 'ماهانه',
-    description: 'انتخاب اول راحیل و نوجوانان خلاق برای خلق آثار حرفه‌ای',
-    features: [
-      'پرامپت هوشمند نامحدود',
-      'دسترسی کامل به تمام دوره‌ها و مینی‌درس‌ها',
-      'گالری نامحدود با تگ‌گذاری خودکار',
-      'پشتیبانی اختصاصی در چت',
-    ],
-    popular: true,
-  },
-  {
-    id: 'vip',
-    name: 'ویژه (VIP)',
-    price: 699000,
-    period: 'ماهانه',
-    description: 'برای سازندگان محتوا و طراحان حرفه‌ای دیجیتال',
-    features: [
-      'تمامی امکانات پلن پرو',
-      'مشاوره اختصاصی هفتگی با اساتید AI',
-      'دسترسی زودتر به ابزارهای جدید',
-      'گواهی‌نامه رسمی پایان دوره',
-    ],
-  },
-  {
-    id: 'enterprise',
-    name: 'سازمانی',
-    price: 2990000,
-    period: 'ماهانه',
-    description: 'مناسب مدارس، آموزشگاه‌ها و تیم‌های خلاق',
-    features: [
-      'پنل گروهی برای تا ۲۰ دانش‌آموز/عضو',
-      'آموزش حضوری یا آنلاین اختصاصی',
-      'سفارشی‌سازی قالب‌های پرامپت',
-    ],
-  },
+    id: 'prompt-3',
+    rawIdea: 'قلعه جادویی معلق میان ابرها هنگام غروب آفتاب خیس',
+    englishPrompt: 'A magical floating medieval castle suspended in soft pink and gold clouds during sunset, waterfalls cascading into the sky, cinematic fantasy concept art --ar 4:3',
+    tags: ['معماری', 'فانتزی', 'قلعه'],
+    category: 'story_writing',
+    createdAt: 'یک هفته پیش'
+  }
 ];
