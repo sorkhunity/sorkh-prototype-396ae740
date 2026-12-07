@@ -1,2 +1,8 @@
-# sorkh-prototype-396ae740
-پلتفرم ساخت پرامپت برای ساخت تصویر با هو — built with Sorkh.app
+# پلتفرم ساخت پرامپت برای ساخت تصویر با هو
+
+Built with Sorkh.app Make.
+
+```
+npm install
+npm run dev
+```
