@@ -36,7 +36,7 @@ export const initialCourses: Course[] = [
     id: 'course-2',
     title: 'خلق دنیای انیمه و قهرمانان فانتزی',
     description: 'رازهای ساخت شخصیت‌های کارتونی جذاب و محیط‌های رویایی با هوش مصنوعی.',
-    coverImage: '/__l5e/assets-v1/d020c4ee-6d67-45a9-9b78-5888ba632b03/prototype-gaming.jpg',
+    coverImage: '/__l5e/assets-v1/459d47c5-f16d-4fab-a010-5ab0d6e5f8eb/prototype-education.jpg',
     progress: 30,
     totalLessons: 5,
     completedLessons: 2,
