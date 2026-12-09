@@ -50,7 +50,9 @@ export function OrganizationRequestForm({ categoryId, organizationId }: { catego
   </section>;
 }
 
-export function OrganizationRequestNotifications() {
+export default function OrganizationRequestPanel() {
+  return <OrganizationRequestNotifications />;
+}
   const [rows, setRows] = useState<Request[]>([]); const [open, setOpen] = useState(false); const [error, setError] = useState("");
   const [loading, setLoading] = useState(false); const [loaded, setLoaded] = useState(false);
   const dismissed = useRef(new Set<string>()); const dialog = useRef<HTMLDialogElement>(null);
