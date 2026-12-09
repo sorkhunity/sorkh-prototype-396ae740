@@ -92,32 +92,32 @@ export const PromptWizard: React.FC<PromptWizardProps> = ({ onSavePrompt }) => {
     <div className="max-w-4xl mx-auto space-y-8 pb-12">
       {/* Title Header */}
       <div className="text-center space-y-3">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 text-purple-300 text-xs font-bold">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#98ABEE]/20 border border-[#98ABEE]/40 text-purple-300 text-xs font-bold">
           <Wand2 className="w-3.5 h-3.5 text-pink-400" />
           <span>جادوگر هوشمند پرامپت‌نویسی راحیل</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-black text-white">
-          ایده‌های خیالی‌ات را به <span className="bg-gradient-to-r from-pink-400 to-[#8B5CF6] bg-clip-text text-transparent">تصاویر خیره‌کننده</span> تبدیل کن
+          ایده‌های خیالی‌ات را به <span className="bg-gradient-to-r from-pink-400 to-[#98ABEE] bg-clip-text text-transparent">تصاویر خیره‌کننده</span> تبدیل کن
         </h1>
-        <p className="text-[#F1F5F9]/80 text-sm max-w-xl mx-auto">
+        <p className="text-[#F9E8C9]/80 text-sm max-w-xl mx-auto">
           بدون نیاز به تسلط بر زبان انگلیسی! ایده خود را به زبان فارسی ساده بنویسید تا جادوگر ما بهترین دستورات (Prompts) را برای Midjourney یا DALL-E آماده کند.
         </p>
       </div>
 
       {/* Main Wizard Form Card */}
-      <div className="bg-[#1E1B4B] border border-[#8B5CF6]/40 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+      <div className="bg-[#201658] border border-[#98ABEE]/40 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
         
         {/* Idea Input */}
         <div className="space-y-2">
           <label className="block text-sm font-bold text-white flex items-center justify-between">
             <span>ایده خام شما (به فارسی یا فینگلیش):</span>
-            <span className="text-xs text-[#F1F5F9]/50">مثال: گربه با لباس گوچی در اصفهان</span>
+            <span className="text-xs text-[#F9E8C9]/50">مثال: گربه با لباس گوچی در اصفهان</span>
           </label>
           <textarea
             value={rawIdea}
             onChange={(e) => setRawIdea(e.target.value)}
             rows={3}
-            className="w-full rounded-2xl bg-[#1E1B4B]/80 border border-[#8B5CF6]/40 px-4 py-3 text-white placeholder-[#F1F5F9]/40 focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 transition-all text-sm leading-relaxed"
+            className="w-full rounded-2xl bg-[#201658]/80 border border-[#98ABEE]/40 px-4 py-3 text-white placeholder-[#F9E8C9]/40 focus:outline-none focus:border-pink-500 focus:ring-1 focus:ring-pink-500 transition-all text-sm leading-relaxed"
             placeholder="ایده خود را اینجا بنویسید..."
           />
         </div>
@@ -125,11 +125,11 @@ export const PromptWizard: React.FC<PromptWizardProps> = ({ onSavePrompt }) => {
         {/* Options Row */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="space-y-1.5">
-            <label className="block text-xs font-bold text-[#F1F5F9]/80">سبک هنری</label>
+            <label className="block text-xs font-bold text-[#F9E8C9]/80">سبک هنری</label>
             <select
               value={style}
               onChange={(e) => setStyle(e.target.value)}
-              className="w-full rounded-xl bg-[#1E1B4B] border border-[#8B5CF6]/40 px-3 py-2 text-white text-xs focus:outline-none focus:border-pink-500"
+              className="w-full rounded-xl bg-[#201658] border border-[#98ABEE]/40 px-3 py-2 text-white text-xs focus:outline-none focus:border-pink-500"
             >
               <option value="سینمایی و فانتزی">سینمایی و فانتزی (Cinematic)</option>
               <option value="فشن و گوچی استایل">فشن و استایل برند (Gucci Vibe)</option>
@@ -139,11 +139,11 @@ export const PromptWizard: React.FC<PromptWizardProps> = ({ onSavePrompt }) => {
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-bold text-[#F1F5F9]/80">نسبت تصویر (Aspect Ratio)</label>
+            <label className="block text-xs font-bold text-[#F9E8C9]/80">نسبت تصویر (Aspect Ratio)</label>
             <select
               value={aspectRatio}
               onChange={(e) => setAspectRatio(e.target.value)}
-              className="w-full rounded-xl bg-[#1E1B4B] border border-[#8B5CF6]/40 px-3 py-2 text-white text-xs focus:outline-none focus:border-pink-500"
+              className="w-full rounded-xl bg-[#201658] border border-[#98ABEE]/40 px-3 py-2 text-white text-xs focus:outline-none focus:border-pink-500"
             >
               <option value="16:9">افقی (16:9 - مناسب رایانه)</option>
               <option value="9:16">عمودی (9:16 - مناسب استوری)</option>
@@ -152,11 +152,11 @@ export const PromptWizard: React.FC<PromptWizardProps> = ({ onSavePrompt }) => {
           </div>
 
           <div className="space-y-1.5">
-            <label className="block text-xs font-bold text-[#F1F5F9]/80">نورپردازی</label>
+            <label className="block text-xs font-bold text-[#F9E8C9]/80">نورپردازی</label>
             <select
               value={lighting}
               onChange={(e) => setLighting(e.target.value)}
-              className="w-full rounded-xl bg-[#1E1B4B] border border-[#8B5CF6]/40 px-3 py-2 text-white text-xs focus:outline-none focus:border-pink-500"
+              className="w-full rounded-xl bg-[#201658] border border-[#98ABEE]/40 px-3 py-2 text-white text-xs focus:outline-none focus:border-pink-500"
             >
               <option value="نورپردازی دراماتیک شبانه">دراماتیک شبانه (Dramatic Night)</option>
               <option value="نور طلایی غروب آفتاب">ساعت طلایی (Golden Hour)</option>
@@ -176,7 +176,7 @@ export const PromptWizard: React.FC<PromptWizardProps> = ({ onSavePrompt }) => {
         <button
           onClick={handleGenerate}
           disabled={isGenerating}
-          className="w-full py-4 rounded-2xl bg-gradient-to-r from-[#8B5CF6] via-purple-600 to-pink-600 text-white font-bold text-base shadow-xl shadow-[#8B5CF6]/40 hover:opacity-95 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+          className="w-full py-4 rounded-2xl bg-gradient-to-r from-[#98ABEE] via-purple-600 to-pink-600 text-white font-bold text-base shadow-xl shadow-[#98ABEE]/40 hover:opacity-95 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
         >
           {isGenerating ? (
             <>
@@ -194,8 +194,8 @@ export const PromptWizard: React.FC<PromptWizardProps> = ({ onSavePrompt }) => {
 
       {/* Generated Result Section */}
       {generatedResult && (
-        <div className="bg-[#1E1B4B] border-2 border-[#8B5CF6] rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 animate-fadeIn">
-          <div className="flex items-center justify-between border-b border-[#8B5CF6]/30 pb-4">
+        <div className="bg-[#201658] border-2 border-[#98ABEE] rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6 animate-fadeIn">
+          <div className="flex items-center justify-between border-b border-[#98ABEE]/30 pb-4">
             <h3 className="text-lg font-bold text-white flex items-center gap-2">
               <Sparkles className="w-5 h-5 text-pink-400" />
               <span>خروجی مهندسی‌شده پرامپت</span>
@@ -207,21 +207,21 @@ export const PromptWizard: React.FC<PromptWizardProps> = ({ onSavePrompt }) => {
 
           {/* English Prompt Box */}
           <div className="space-y-2">
-            <div className="flex justify-between items-center text-xs text-[#F1F5F9]/60">
+            <div className="flex justify-between items-center text-xs text-[#F9E8C9]/60">
               <span>پرامپت انگلیسی نهایی:</span>
               <span>کپی و استفاده آسان</span>
             </div>
-            <div className="bg-[#1E1B4B]/90 border border-[#8B5CF6]/50 rounded-2xl p-4 text-white font-mono text-sm leading-relaxed relative group">
+            <div className="bg-[#201658]/90 border border-[#98ABEE]/50 rounded-2xl p-4 text-white font-mono text-sm leading-relaxed relative group">
               <p dir="ltr" className="text-left select-all">{generatedResult.englishPrompt}</p>
             </div>
           </div>
 
           {/* Tags */}
           <div className="space-y-2">
-            <span className="text-xs text-[#F1F5F9]/60 block">تگ‌ها و کلیدواژه‌های استخراج‌شده:</span>
+            <span className="text-xs text-[#F9E8C9]/60 block">تگ‌ها و کلیدواژه‌های استخراج‌شده:</span>
             <div className="flex flex-wrap gap-2">
               {generatedResult.tags.map((tag, idx) => (
-                <span key={idx} className="bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 text-purple-200 text-xs px-3 py-1.5 rounded-xl font-medium">
+                <span key={idx} className="bg-[#98ABEE]/20 border border-[#98ABEE]/40 text-purple-200 text-xs px-3 py-1.5 rounded-xl font-medium">
                   #{tag}
                 </span>
               ))}
@@ -232,7 +232,7 @@ export const PromptWizard: React.FC<PromptWizardProps> = ({ onSavePrompt }) => {
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <button
               onClick={handleCopy}
-              className="flex-1 min-w-[140px] py-3 px-4 rounded-xl bg-[#8B5CF6] hover:bg-purple-600 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition-all"
+              className="flex-1 min-w-[140px] py-3 px-4 rounded-xl bg-[#98ABEE] hover:bg-purple-600 text-[#201658] font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition-all"
             >
               {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
               <span>{copied ? 'کپی شد!' : 'کپی پرامپت'}</span>

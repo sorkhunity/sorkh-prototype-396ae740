@@ -84,23 +84,23 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-dvh bg-[#1E1B4B] text-[#F1F5F9] flex flex-col font-sans selection:bg-pink-500 selection:text-white" dir="rtl">
+    <div className="min-h-dvh bg-[#201658] text-[#F9E8C9] flex flex-col font-sans selection:bg-pink-500 selection:text-white" dir="rtl">
       
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 left-6 z-50 bg-[#8B5CF6] text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 border border-white/20 animate-bounce">
+        <div className="fixed bottom-6 left-6 z-50 bg-[#98ABEE] text-[#201658] px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 border border-white/20 animate-bounce">
           <Sparkles className="w-5 h-5 text-pink-300" />
           <span className="text-xs sm:text-sm font-bold">{toastMessage}</span>
         </div>
       )}
 
       {/* Top Navbar */}
-      <header className="sticky top-0 z-40 bg-[#1E1B4B]/90 backdrop-blur-md border-b border-[#8B5CF6]/30 px-4 sm:px-8 py-3">
+      <header className="sticky top-0 z-40 bg-[#201658]/90 backdrop-blur-md border-b border-[#98ABEE]/30 px-4 sm:px-8 py-3">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           
           {/* Brand Logo & Persona info */}
           <div className="flex items-center gap-4 cursor-pointer" onClick={() => navigateTo('dashboard')}>
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pink-500 to-[#8B5CF6] flex items-center justify-center shadow-lg shadow-pink-500/30">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pink-500 to-[#98ABEE] flex items-center justify-center shadow-lg shadow-pink-500/30">
               <Sparkles className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -108,12 +108,12 @@ export default function App() {
                 <h1 className="text-base sm:text-lg font-black tracking-tight text-white">بهشت پرامپت</h1>
                 <span className="text-[10px] bg-pink-500/20 text-pink-300 px-2 py-0.5 rounded-full border border-pink-500/30 font-bold hidden sm:inline-block">نسخه نوجوانان</span>
               </div>
-              <p className="text-[11px] text-[#F1F5F9]/70">سلام راحیل (۱۶ ساله، اصفهان) • استریک: <span className="text-pink-400 font-bold">{streak} روز</span> 🔥</p>
+              <p className="text-[11px] text-[#F9E8C9]/70">سلام راحیل (۱۶ ساله، اصفهان) • استریک: <span className="text-pink-400 font-bold">{streak} روز</span> 🔥</p>
             </div>
           </div>
 
           {/* Desktop Nav Items */}
-          <nav className="hidden lg:flex items-center gap-1 bg-[#8B5CF6]/10 p-1 rounded-2xl border border-[#8B5CF6]/30">
+          <nav className="hidden lg:flex items-center gap-1 bg-[#98ABEE]/10 p-1 rounded-2xl border border-[#98ABEE]/30">
             {[
               { id: 'dashboard', label: 'داشبورد', icon: Layers },
               { id: 'wizard', label: 'جادوگر پرامپت', icon: Sparkles },
@@ -130,8 +130,8 @@ export default function App() {
                   onClick={() => navigateTo(item.id as any)}
                   className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
                     isActive
-                      ? 'bg-[#8B5CF6] text-white shadow-md'
-                      : 'text-[#F1F5F9]/80 hover:text-white hover:bg-[#8B5CF6]/20'
+                      ? 'bg-[#98ABEE] text-[#201658] shadow-md'
+                      : 'text-[#F9E8C9]/80 hover:text-white hover:bg-[#98ABEE]/20'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -144,7 +144,7 @@ export default function App() {
           {/* Right Action / Quota / Plan Badge */}
           <div className="flex items-center gap-3">
             <div className="hidden sm:flex flex-col items-end text-xs">
-              <span className="text-[#F1F5F9]/60 text-[10px]">پلن فعلی شما</span>
+              <span className="text-[#F9E8C9]/60 text-[10px]">پلن فعلی شما</span>
               <span className="text-pink-400 font-bold">{userPlan}</span>
             </div>
             
@@ -222,7 +222,7 @@ export default function App() {
       </main>
 
       {/* Mobile Bottom Navigation Bar */}
-      <div className="lg:hidden sticky bottom-0 z-40 bg-[#1E1B4B]/95 backdrop-blur-md border-t border-[#8B5CF6]/30 px-2 py-2 flex justify-around items-center">
+      <div className="lg:hidden sticky bottom-0 z-40 bg-[#201658]/95 backdrop-blur-md border-t border-[#98ABEE]/30 px-2 py-2 flex justify-around items-center">
         {[
           { id: 'dashboard', label: 'داشبورد', icon: Layers },
           { id: 'wizard', label: 'جادوگر', icon: Sparkles },
@@ -238,8 +238,8 @@ export default function App() {
               onClick={() => navigateTo(item.id as any)}
               className={`flex flex-col items-center gap-1 p-2 rounded-xl text-[10px] font-bold transition-all ${
                 isActive
-                  ? 'text-pink-400 bg-[#8B5CF6]/20'
-                  : 'text-[#F1F5F9]/70 hover:text-white'
+                  ? 'text-pink-400 bg-[#98ABEE]/20'
+                  : 'text-[#F9E8C9]/70 hover:text-white'
               }`}
             >
               <Icon className="w-5 h-5" />
@@ -250,7 +250,7 @@ export default function App() {
       </div>
 
       {/* Footer */}
-      <footer className="border-t border-[#8B5CF6]/20 py-6 text-center text-xs text-[#F1F5F9]/60 bg-[#1E1B4B]/60">
+      <footer className="border-t border-[#98ABEE]/20 py-6 text-center text-xs text-[#F9E8C9]/60 bg-[#201658]/60">
         <p>بهشت پرامپت (Behesht Prompt) • پلتفرم تخصصی هوش مصنوعی برای نوجوانان عزیز ایران 🌸</p>
       </footer>
 

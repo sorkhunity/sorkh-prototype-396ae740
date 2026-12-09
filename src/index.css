@@ -3,30 +3,25 @@
 @tailwind utilities;
 
 :root {
-  --color-dominant: #1E1B4B;
-  --color-secondary: #8B5CF6;
-  --color-accent: #F1F5F9;
+  --color-dominant: #201658;
+  --color-secondary: #1D24CA;
+  --color-accent: #98ABEE;
+  --color-extra: #F9E8C9;
 }
 
 body {
   background-color: var(--color-dominant);
-  color: var(--color-accent);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  direction: rtl;
-}
+  color: var(--color-extra);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;\n  direction: rtl;\n}
 
 /* Custom smooth scroll and scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
-  height: 8px;
-}
+  height: 8px;\n}
 ::-webkit-scrollbar-track {
-  background: #1E1B4B;
-}
+  background: #201658;\n}
 ::-webkit-scrollbar-thumb {
-  background: #8B5CF6;
-  border-radius: 9999px;
-}
+  background: #1D24CA;
+  border-radius: 9999px;\n}
 ::-webkit-scrollbar-thumb:hover {
-  background: #7c3aed;
-}
+  background: #98ABEE;\n}

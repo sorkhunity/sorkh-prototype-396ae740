@@ -92,7 +92,7 @@ export const PricingView: React.FC<PricingViewProps> = ({ currentPlan, onSelectP
           سرمایه‌گذاری روی آینده هوش مصنوعی
         </span>
         <h2 className="text-3xl font-black text-white">تعرفه‌ها و اشتراک‌های بهشت پرامپت</h2>
-        <p className="text-xs sm:text-sm text-[#F1F5F9]/80">
+        <p className="text-xs sm:text-sm text-[#F9E8C9]/80">
           با انتخاب پلن مناسب، قفل تمام آموزش‌های تخصصی مد و استایل و جادوگر نامحدود پرامپت را باز کنید.
         </p>
 
@@ -102,8 +102,8 @@ export const PricingView: React.FC<PricingViewProps> = ({ currentPlan, onSelectP
             onClick={() => setBillingCycle('monthly')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all ${
               billingCycle === 'monthly' 
-                ? 'bg-[#8B5CF6] text-white shadow-lg' 
-                : 'bg-[#1E1B4B] text-[#F1F5F9]/70 border border-[#8B5CF6]/30'
+                ? 'bg-[#98ABEE] text-[#201658] shadow-lg' 
+                : 'bg-[#201658] text-[#F9E8C9]/70 border border-[#98ABEE]/30'
             }`}
           >
             پرداخت ماهانه
@@ -112,8 +112,8 @@ export const PricingView: React.FC<PricingViewProps> = ({ currentPlan, onSelectP
             onClick={() => setBillingCycle('yearly')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
               billingCycle === 'yearly' 
-                ? 'bg-[#8B5CF6] text-white shadow-lg' 
-                : 'bg-[#1E1B4B] text-[#F1F5F9]/70 border border-[#8B5CF6]/30'
+                ? 'bg-[#98ABEE] text-[#201658] shadow-lg' 
+                : 'bg-[#201658] text-[#F9E8C9]/70 border border-[#98ABEE]/30'
             }`}
           >
             <span>پرداخت سالانه</span>
@@ -129,10 +129,10 @@ export const PricingView: React.FC<PricingViewProps> = ({ currentPlan, onSelectP
           return (
             <div
               key={plan.id}
-              className={`relative bg-[#1E1B4B] rounded-3xl p-6 flex flex-col justify-between border transition-all ${
+              className={`relative bg-[#201658] rounded-3xl p-6 flex flex-col justify-between border transition-all ${
                 plan.popular 
                   ? 'border-pink-500 shadow-2xl shadow-pink-500/20 scale-105 z-10' 
-                  : 'border-[#8B5CF6]/40 hover:border-[#8B5CF6]'
+                  : 'border-[#98ABEE]/40 hover:border-[#98ABEE]'
               }`}
             >
               {plan.popular && (
@@ -147,23 +147,23 @@ export const PricingView: React.FC<PricingViewProps> = ({ currentPlan, onSelectP
                     {plan.badge}
                   </span>
                   <h3 className="text-lg font-black text-white mt-2">{plan.name}</h3>
-                  <p className="text-[11px] text-[#F1F5F9]/70 mt-1 min-h-[32px]">{plan.description}</p>
+                  <p className="text-[11px] text-[#F9E8C9]/70 mt-1 min-h-[32px]">{plan.description}</p>
                 </div>
 
-                <div className="py-3 border-y border-[#8B5CF6]/20">
+                <div className="py-3 border-y border-[#98ABEE]/20">
                   {price === 0 ? (
                     <div className="text-2xl font-black text-white">رایگان</div>
                   ) : (
                     <div className="flex items-baseline gap-1">
                       <span className="text-2xl font-black text-white">{(price ?? 0).toLocaleString('fa-IR')}</span>
-                      <span className="text-xs text-[#F1F5F9]/60">تومان / {billingCycle === 'monthly' ? 'ماهانه' : 'سالانه'}</span>
+                      <span className="text-xs text-[#F9E8C9]/60">تومان / {billingCycle === 'monthly' ? 'ماهانه' : 'سالانه'}</span>
                     </div>
                   )}
                 </div>
 
                 <ul className="space-y-2.5">
                   {plan.features.map((feat, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-xs text-[#F1F5F9]/90">
+                    <li key={idx} className="flex items-start gap-2 text-xs text-[#F9E8C9]/90">
                       <Check className="w-4 h-4 text-pink-400 shrink-0 mt-0.5" />
                       <span>{feat}</span>
                     </li>
@@ -177,7 +177,7 @@ export const PricingView: React.FC<PricingViewProps> = ({ currentPlan, onSelectP
                   className={`w-full py-3 rounded-2xl text-xs font-black transition-all shadow-lg ${
                     plan.popular
                       ? 'bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white shadow-pink-500/30'
-                      : 'bg-[#8B5CF6] hover:bg-[#7c4dff] text-white shadow-purple-500/20'
+                      : 'bg-[#98ABEE] hover:bg-[#1D24CA] text-[#201658] shadow-purple-500/20'
                   }`}
                 >
                   {plan.cta}
@@ -189,11 +189,11 @@ export const PricingView: React.FC<PricingViewProps> = ({ currentPlan, onSelectP
       </div>
 
       {/* Credit Packs Banner */}
-      <div className="bg-[#1E1B4B] border border-[#8B5CF6]/40 p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="bg-[#201658] border border-[#98ABEE]/40 p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-2 text-center md:text-start">
           <span className="text-xs text-pink-400 font-bold bg-pink-950/60 px-3 py-1 rounded-full border border-pink-500/30">بسته اقتصادی</span>
           <h3 className="text-xl font-black text-white">بسته اعتبار ۵۰ عددی پرامپت</h3>
-          <p className="text-xs sm:text-sm text-[#F1F5F9]/80 max-w-md">
+          <p className="text-xs sm:text-sm text-[#F9E8C9]/80 max-w-md">
             نیاز به دسترسی موقت بدون خرید اشتراک ماهانه دارید؟ بسته ۵۰ تایی پرامپت جادوگر را فقط با ۵۰,۰۰۰ تومان دریافت کنید.
           </p>
         </div>
@@ -211,23 +211,23 @@ export const PricingView: React.FC<PricingViewProps> = ({ currentPlan, onSelectP
       {/* Success Payment Modal */}
       {successModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-[#1E1B4B] border border-pink-500/50 rounded-3xl p-8 max-w-md w-full text-center space-y-6 shadow-2xl">
+          <div className="bg-[#201658] border border-pink-500/50 rounded-3xl p-8 max-w-md w-full text-center space-y-6 shadow-2xl">
             <div className="w-16 h-16 bg-pink-500/20 text-pink-400 rounded-full flex items-center justify-center mx-auto border border-pink-500/40">
               <Sparkles className="w-8 h-8" />
             </div>
             <div className="space-y-2">
               <span className="text-xs text-green-400 font-bold bg-green-950/60 px-3 py-1 rounded-full border border-green-500/30">پرداخت موفق درگاه شبیه‌ساز</span>
               <h3 className="text-xl font-black text-white">تبریک راحیل عزیز! 🎉</h3>
-              <p className="text-xs sm:text-sm text-[#F1F5F9]/80">
+              <p className="text-xs sm:text-sm text-[#F9E8C9]/80">
                 اشتراک <span className="text-pink-400 font-bold">{successModal}</span> با موفقیت برای شما فعال شد و تمامی امکانات ویژه باز شد.
               </p>
             </div>
-            <div className="bg-[#8B5CF6]/15 border border-[#8B5CF6]/30 p-4 rounded-2xl text-start space-y-1 text-xs">
-              <div className="flex justify-between text-[#F1F5F9]/70">
+            <div className="bg-[#98ABEE]/15 border border-[#98ABEE]/30 p-4 rounded-2xl text-start space-y-1 text-xs">
+              <div className="flex justify-between text-[#F9E8C9]/70">
                 <span>کد پیگیری تراکنش:</span>
                 <span className="font-mono text-white">BP-98421076</span>
               </div>
-              <div className="flex justify-between text-[#F1F5F9]/70">
+              <div className="flex justify-between text-[#F9E8C9]/70">
                 <span>تاریخ فعال‌سازی:</span>
                 <span className="text-white">امروز (۱۴۰۳/۱۲/۱۵)</span>
               </div>

@@ -40,10 +40,10 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ course = {}, onBack,
   return (
     <div className="space-y-6 pb-12">
       {/* Top Bar */}
-      <div className="flex items-center justify-between bg-[#1E1B4B] border border-[#8B5CF6]/40 p-4 sm:p-6 rounded-2xl shadow-lg">
+      <div className="flex items-center justify-between bg-[#201658] border border-[#98ABEE]/40 p-4 sm:p-6 rounded-2xl shadow-lg">
         <button 
           onClick={onBack}
-          className="flex items-center gap-2 text-purple-200 hover:text-white bg-[#8B5CF6]/30 hover:bg-[#8B5CF6]/50 px-4 py-2 rounded-xl text-xs font-bold transition-all"
+          className="flex items-center gap-2 text-purple-200 hover:text-white bg-[#98ABEE]/30 hover:bg-[#98ABEE]/50 px-4 py-2 rounded-xl text-xs font-bold transition-all"
         >
           <ArrowRight className="w-4 h-4" />
           <span>بازگشت به کاتالوگ دوره‌ها</span>
@@ -58,9 +58,9 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ course = {}, onBack,
         {/* Main Player & Content */}
         <div className="lg:col-span-2 space-y-6">
           {/* Video Placeholder Box */}
-          <div className="relative bg-gradient-to-br from-[#1E1B4B] to-purple-950 border border-[#8B5CF6]/40 rounded-3xl overflow-hidden shadow-2xl aspect-video flex flex-col items-center justify-center p-6 text-center group">
+          <div className="relative bg-gradient-to-br from-[#201658] to-purple-950 border border-[#98ABEE]/40 rounded-3xl overflow-hidden shadow-2xl aspect-video flex flex-col items-center justify-center p-6 text-center group">
             <div className="absolute inset-0 bg-cover bg-center opacity-30" style={{ backgroundImage: `url(${course.coverImage})` }}></div>
-            <div className="absolute inset-0 bg-[#1E1B4B]/70"></div>
+            <div className="absolute inset-0 bg-[#201658]/70"></div>
             
             <div className="relative z-10 space-y-4 max-w-md">
               <div className="w-16 h-16 rounded-2xl bg-pink-600 text-white flex items-center justify-center mx-auto shadow-xl group-hover:scale-110 transition-transform cursor-pointer">
@@ -70,24 +70,24 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ course = {}, onBack,
                 <span className="text-xs text-pink-400 font-bold">ویدئوی آموزشی زیر ۳ دقیقه</span>
                 <h3 className="text-lg font-bold text-white">{currentLesson.title}</h3>
               </div>
-              <p className="text-xs text-[#F1F5F9]/80">مدت زمان: {currentLesson.duration}</p>
+              <p className="text-xs text-[#F9E8C9]/80">مدت زمان: {currentLesson.duration}</p>
             </div>
           </div>
 
           {/* Lesson Text & Checklist */}
-          <div className="bg-[#1E1B4B] border border-[#8B5CF6]/40 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
+          <div className="bg-[#201658] border border-[#98ABEE]/40 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
             <div className="space-y-3">
               <h3 className="text-xl font-bold text-white flex items-center gap-2">
                 <BookOpen className="w-5 h-5 text-pink-400" />
                 <span>متن مینی‌درس</span>
               </h3>
-              <p className="text-sm text-[#F1F5F9]/90 leading-relaxed bg-[#8B5CF6]/10 p-4 rounded-2xl border border-[#8B5CF6]/20">
+              <p className="text-sm text-[#201658]/90 leading-relaxed bg-[#98ABEE]/10 p-4 rounded-2xl border border-[#98ABEE]/20">
                 {currentLesson.content}
               </p>
             </div>
 
             {/* Interactive Checklist */}
-            <div className="space-y-4 pt-4 border-t border-[#8B5CF6]/30">
+            <div className="space-y-4 pt-4 border-t border-[#98ABEE]/30">
               <h4 className="text-sm font-bold text-white flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-pink-400" />
                 <span>چک‌لیست تمرین عملی راحیل</span>
@@ -101,14 +101,14 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ course = {}, onBack,
                   <div 
                     key={idx}
                     onClick={() => toggleChecklist(idx)}
-                    className="flex items-center gap-3 p-3 rounded-xl bg-[#8B5CF6]/15 border border-[#8B5CF6]/30 cursor-pointer hover:bg-[#8B5CF6]/25 transition-all text-xs sm:text-sm text-white"
+                    className="flex items-center gap-3 p-3 rounded-xl bg-[#98ABEE]/15 border border-[#98ABEE]/30 cursor-pointer hover:bg-[#98ABEE]/25 transition-all text-xs sm:text-sm text-[#201658]"
                   >
                     {checklist[idx] ? (
                       <CheckSquare className="w-5 h-5 text-pink-400 shrink-0" />
                     ) : (
-                      <Square className="w-5 h-5 text-[#F1F5F9]/50 shrink-0" />
+                      <Square className="w-5 h-5 text-[#F9E8C9]/50 shrink-0" />
                     )}
-                    <span className={checklist[idx] ? "line-through text-[#F1F5F9]/60" : ""}>{item}</span>
+                    <span className={checklist[idx] ? "line-through text-[#F9E8C9]/60" : ""}>{item}</span>
                   </div>
                 ))}
               </div>
@@ -129,7 +129,7 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ course = {}, onBack,
 
         {/* Sidebar Outline */}
         <div className="space-y-6">
-          <div className="bg-[#1E1B4B] border border-[#8B5CF6]/40 rounded-3xl p-6 shadow-xl space-y-4">
+          <div className="bg-[#201658] border border-[#98ABEE]/40 rounded-3xl p-6 shadow-xl space-y-4">
             <h3 className="text-base font-bold text-white flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-pink-400" />
               <span>فهرست درس‌های این دوره</span>
@@ -142,19 +142,19 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({ course = {}, onBack,
                   onClick={() => setActiveLessonIndex(idx)}
                   className={`p-3 rounded-2xl border text-xs sm:text-sm cursor-pointer transition-all flex items-center justify-between ${
                     activeLessonIndex === idx 
-                      ? 'bg-[#8B5CF6]/40 border-pink-500 text-white shadow-md' 
-                      : 'bg-[#8B5CF6]/10 border-[#8B5CF6]/20 text-[#F1F5F9]/80 hover:bg-[#8B5CF6]/20'
+                      ? 'bg-[#98ABEE]/40 border-pink-500 text-[#201658] shadow-md' 
+                      : 'bg-[#98ABEE]/10 border-[#98ABEE]/20 text-[#201658]/80 hover:bg-[#98ABEE]/20'
                   }`}
                 >
                   <div className="flex items-center gap-3">
                     <div className={`w-7 h-7 rounded-xl flex items-center justify-center font-bold text-xs ${
-                      activeLessonIndex === idx ? 'bg-pink-600 text-white' : 'bg-[#8B5CF6]/30 text-purple-200'
+                      activeLessonIndex === idx ? 'bg-pink-600 text-white' : 'bg-[#98ABEE]/30 text-purple-200'
                     }`}>
                       {idx + 1}
                     </div>
                     <div>
                       <p className="font-bold line-clamp-1">{lesson.title}</p>
-                      <span className="text-[10px] text-[#F1F5F9]/60">{lesson.duration}</span>
+                      <span className="text-[10px] text-[#F9E8C9]/60">{lesson.duration}</span>
                     </div>
                   </div>
                   {activeLessonIndex === idx && <Play className="w-3.5 h-3.5 text-pink-400 fill-pink-400" />}

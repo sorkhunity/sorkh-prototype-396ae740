@@ -20,7 +20,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ streak, dailyQuota = {}, c
   return (
     <div className="space-y-8 pb-12">
       {/* Welcome Hero Banner */}
-      <div className="bg-gradient-to-r from-purple-950 via-[#8B5CF6] to-pink-600 border border-[#8B5CF6]/50 rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden shadow-2xl">
+      <div className="bg-gradient-to-r from-purple-950 via-[#98ABEE] to-pink-600 border border-[#98ABEE]/50 rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden shadow-2xl">
         <div className="absolute -left-12 -top-12 w-64 h-64 bg-pink-400/20 rounded-full blur-3xl pointer-events-none"></div>
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
           <div className="lg:col-span-2 space-y-4">
@@ -37,14 +37,14 @@ export const Dashboard: React.FC<DashboardProps> = ({ streak, dailyQuota = {}, c
             <div className="pt-2 flex flex-wrap gap-3">
               <button 
                 onClick={() => onNavigate?.('wizard')}
-                className="bg-white text-[#1E1B4B] hover:bg-pink-100 px-6 py-3 rounded-2xl font-black text-sm flex items-center gap-2 shadow-xl transition-all"
+                className="bg-white text-[#201658] hover:bg-pink-100 px-6 py-3 rounded-2xl font-black text-sm flex items-center gap-2 shadow-xl transition-all"
               >
                 <Sparkles className="w-4 h-4 text-pink-600" />
                 <span>ساخت پرامپت جدید</span>
               </button>
               <button 
                 onClick={() => onNavigate?.('courses')}
-                className="bg-[#1E1B4B]/50 hover:bg-[#1E1B4B]/80 text-white border border-white/20 px-6 py-3 rounded-2xl font-bold text-sm flex items-center gap-2 backdrop-blur-md transition-all"
+                className="bg-[#201658]/50 hover:bg-[#201658]/80 text-white border border-white/20 px-6 py-3 rounded-2xl font-bold text-sm flex items-center gap-2 backdrop-blur-md transition-all"
               >
                 <BookOpen className="w-4 h-4 text-purple-300" />
                 <span>ادامه مینی‌درس‌ها</span>
@@ -85,32 +85,32 @@ export const Dashboard: React.FC<DashboardProps> = ({ streak, dailyQuota = {}, c
 
       {/* Quick Stats Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        <div className="bg-[#1E1B4B] border border-[#8B5CF6]/40 rounded-3xl p-6 shadow-xl flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 flex items-center justify-center text-pink-400">
+        <div className="bg-[#201658] border border-[#98ABEE]/40 rounded-3xl p-6 shadow-xl flex items-center gap-4">
+          <div className="w-12 h-12 rounded-2xl bg-[#98ABEE]/20 border border-[#98ABEE]/40 flex items-center justify-center text-pink-400">
             <Bookmark className="w-6 h-6" />
           </div>
           <div>
-            <div className="text-xs text-[#F1F5F9]/60">پرامپت‌های ذخیره‌شده</div>
+            <div className="text-xs text-[#F9E8C9]/60">پرامپت‌های ذخیره‌شده</div>
             <div className="text-2xl font-black text-white">{prompts.length} عدد</div>
           </div>
         </div>
 
-        <div className="bg-[#1E1B4B] border border-[#8B5CF6]/40 rounded-3xl p-6 shadow-xl flex items-center gap-4">
+        <div className="bg-[#201658] border border-[#98ABEE]/40 rounded-3xl p-6 shadow-xl flex items-center gap-4">
           <div className="w-12 h-12 rounded-2xl bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-purple-300">
             <BookOpen className="w-6 h-6" />
           </div>
           <div>
-            <div className="text-xs text-[#F1F5F9]/60">دوره‌های فعال</div>
+            <div className="text-xs text-[#F9E8C9]/60">دوره‌های فعال</div>
             <div className="text-2xl font-black text-white">{courses.length} دوره</div>
           </div>
         </div>
 
-        <div className="bg-[#1E1B4B] border border-[#8B5CF6]/40 rounded-3xl p-6 shadow-xl flex items-center gap-4">
+        <div className="bg-[#201658] border border-[#98ABEE]/40 rounded-3xl p-6 shadow-xl flex items-center gap-4">
           <div className="w-12 h-12 rounded-2xl bg-pink-500/20 border border-pink-500/40 flex items-center justify-center text-pink-400">
             <Trophy className="w-6 h-6" />
           </div>
           <div>
-            <div className="text-xs text-[#F1F5F9]/60">امتیاز نهایی کلاب</div>
+            <div className="text-xs text-[#F9E8C9]/60">امتیاز نهایی کلاب</div>
             <div className="text-2xl font-black text-white">۱,۴۵۰ XP</div>
           </div>
         </div>
@@ -120,7 +120,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ streak, dailyQuota = {}, c
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         
         {/* Continue Learning */}
-        <div className="bg-[#1E1B4B] border border-[#8B5CF6]/40 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
+        <div className="bg-[#201658] border border-[#98ABEE]/40 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
           <div className="flex items-center justify-between">
             <h3 className="text-lg font-black text-white flex items-center gap-2">
               <BookOpen className="w-5 h-5 text-pink-400" />
@@ -137,12 +137,12 @@ export const Dashboard: React.FC<DashboardProps> = ({ streak, dailyQuota = {}, c
           {activeCourse && (
             <div 
               onClick={() => onSelectCourse?.(activeCourse.id)}
-              className="bg-purple-950/40 border border-[#8B5CF6]/30 rounded-2xl p-5 flex items-center gap-4 cursor-pointer hover:border-pink-500 transition-all group"
+              className="bg-purple-950/40 border border-[#98ABEE]/30 rounded-2xl p-5 flex items-center gap-4 cursor-pointer hover:border-pink-500 transition-all group"
             >
               <img 
                 src={activeCourse.coverImage} 
                 alt={activeCourse.title}
-                className="w-20 h-20 rounded-xl object-cover border border-[#8B5CF6]/40 group-hover:scale-105 transition-transform"
+                className="w-20 h-20 rounded-xl object-cover border border-[#98ABEE]/40 group-hover:scale-105 transition-transform"
               />
               <div className="flex-1 space-y-2">
                 <span className="text-[10px] bg-pink-500/20 text-pink-300 px-2.5 py-0.5 rounded-full font-bold">
@@ -151,13 +151,13 @@ export const Dashboard: React.FC<DashboardProps> = ({ streak, dailyQuota = {}, c
                 <h4 className="text-base font-bold text-white group-hover:text-pink-300 transition-colors">
                   {activeCourse.title}
                 </h4>
-                <div className="flex items-center gap-3 text-xs text-[#F1F5F9]/70">
+                <div className="flex items-center gap-3 text-xs text-[#F9E8C9]/70">
                   <span>پیشرفت: {activeCourse.progress}%</span>
                   <span>•</span>
                   <span>{activeCourse.duration}</span>
                 </div>
               </div>
-              <div className="w-10 h-10 rounded-xl bg-[#8B5CF6] group-hover:bg-pink-600 text-white flex items-center justify-center transition-colors shadow-md">
+              <div className="w-10 h-10 rounded-xl bg-[#98ABEE] group-hover:bg-pink-600 text-[#201658] flex items-center justify-center transition-colors shadow-md">
                 <Play className="w-4 h-4 fill-white" />
               </div>
             </div>
@@ -165,7 +165,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ streak, dailyQuota = {}, c
         </div>
 
         {/* Recent Saved Prompts */}
-        <div className="bg-[#1E1B4B] border border-[#8B5CF6]/40 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
+        <div className="bg-[#201658] border border-[#98ABEE]/40 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
           <div className="flex items-center justify-between">
             <h3 className="text-lg font-black text-white flex items-center gap-2">
               <Bookmark className="w-5 h-5 text-pink-400" />
@@ -184,19 +184,19 @@ export const Dashboard: React.FC<DashboardProps> = ({ streak, dailyQuota = {}, c
               <div 
                 key={prompt.id}
                 onClick={() => onNavigate?.('gallery')}
-                className="bg-purple-950/30 border border-[#8B5CF6]/20 hover:border-[#8B5CF6]/60 rounded-2xl p-4 flex items-center justify-between cursor-pointer transition-all"
+                className="bg-purple-950/30 border border-[#98ABEE]/20 hover:border-[#98ABEE]/60 rounded-2xl p-4 flex items-center justify-between cursor-pointer transition-all"
               >
                 <div className="space-y-1 max-w-[80%]">
                   <p className="text-xs font-bold text-white truncate">{prompt.rawIdea}</p>
                   <p className="text-[11px] text-pink-300 font-mono truncate">{prompt.englishPrompt}</p>
                 </div>
-                <span className="text-[10px] text-[#F1F5F9]/60 bg-white/5 px-2 py-1 rounded-lg">
+                <span className="text-[10px] text-[#F9E8C9]/60 bg-white/5 px-2 py-1 rounded-lg">
                   {prompt.category || 'گوچی'}
                 </span>
               </div>
             ))}
             {prompts.length === 0 && (
-              <div className="text-center py-6 text-xs text-[#F1F5F9]/50">
+              <div className="text-center py-6 text-xs text-[#F9E8C9]/50">
                 هنوز پرامپتی ذخیره نکرده‌اید. با جادوگر پرامپت اولین ایده را بسازید!
               </div>
             )}

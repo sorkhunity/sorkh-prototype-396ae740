@@ -27,33 +27,33 @@ export const GalleryView: React.FC<GalleryViewProps> = ({ prompts = [], onDelete
   return (
     <div className="space-y-6 pb-12">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-[#1E1B4B] via-[#8B5CF6]/30 to-[#1E1B4B] border border-[#8B5CF6]/40 p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="bg-gradient-to-r from-[#201658] via-[#98ABEE]/30 to-[#201658] border border-[#98ABEE]/40 p-6 sm:p-8 rounded-3xl shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="space-y-2 text-center md:text-start">
           <span className="text-xs text-pink-400 font-bold bg-pink-950/60 px-3 py-1 rounded-full border border-pink-500/30">آرشیو شخصی راحیل</span>
           <h2 className="text-2xl font-black text-white">گالری پرامپت‌های مهندسی‌شده</h2>
-          <p className="text-xs sm:text-sm text-[#F1F5F9]/80 max-w-lg">
+          <p className="text-xs sm:text-sm text-[#F9E8C9]/80 max-w-lg">
             تمامی پرامپت‌هایی که تا امروز با جادوگر بهشت پرامپت ساخته‌اید اینجا ذخیره شده‌اند تا هر زمان خواستید مجدداً استفاده کنید.
           </p>
         </div>
-        <div className="bg-[#8B5CF6]/20 border border-[#8B5CF6]/40 p-4 rounded-2xl text-center min-w-[140px]">
+        <div className="bg-[#98ABEE]/20 border border-[#98ABEE]/40 p-4 rounded-2xl text-center min-w-[140px]">
           <span className="text-2xl font-black text-pink-400 block">{prompts.length}</span>
-          <span className="text-xs text-[#F1F5F9]/70">پرامپت ذخیره‌شده</span>
+          <span className="text-xs text-[#F9E8C9]/70">پرامپت ذخیره‌شده</span>
         </div>
       </div>
 
       {/* Search Bar */}
-      <div className="flex flex-col sm:flex-row gap-4 items-center justify-between bg-[#1E1B4B] p-4 rounded-2xl border border-[#8B5CF6]/30 shadow-md">
+      <div className="flex flex-col sm:flex-row gap-4 items-center justify-between bg-[#201658] p-4 rounded-2xl border border-[#98ABEE]/30 shadow-md">
         <div className="relative w-full sm:w-80">
-          <Search className="absolute right-3 top-3 w-4 h-4 text-[#F1F5F9]/50" />
+          <Search className="absolute right-3 top-3 w-4 h-4 text-[#F9E8C9]/50" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="جستجو در ایده‌ها یا پرامپت‌ها..."
-            className="w-full bg-[#8B5CF6]/15 border border-[#8B5CF6]/30 rounded-xl pr-10 pl-4 py-2 text-xs sm:text-sm text-white placeholder-[#F1F5F9]/40 focus:outline-none focus:border-pink-500"
+            className="w-full bg-[#98ABEE]/15 border border-[#98ABEE]/30 rounded-xl pr-10 pl-4 py-2 text-xs sm:text-sm text-[#201658] placeholder-[#F9E8C9]/40 focus:outline-none focus:border-pink-500"
           />
         </div>
-        <div className="text-xs text-[#F1F5F9]/70 flex items-center gap-2">
+        <div className="text-xs text-[#F9E8C9]/70 flex items-center gap-2">
           <Filter className="w-4 h-4 text-pink-400" />
           <span>نمایش {filteredPrompts.length} از {prompts.length} پرامپت</span>
         </div>
@@ -61,12 +61,12 @@ export const GalleryView: React.FC<GalleryViewProps> = ({ prompts = [], onDelete
 
       {/* Prompts Grid */}
       {filteredPrompts.length === 0 ? (
-        <div className="bg-[#1E1B4B] border border-[#8B5CF6]/30 rounded-3xl p-12 text-center space-y-4 shadow-xl">
-          <div className="w-16 h-16 rounded-full bg-[#8B5CF6]/20 flex items-center justify-center mx-auto text-pink-400">
+        <div className="bg-[#201658] border border-[#98ABEE]/30 rounded-3xl p-12 text-center space-y-4 shadow-xl">
+          <div className="w-16 h-16 rounded-full bg-[#98ABEE]/20 flex items-center justify-center mx-auto text-pink-400">
             <Sparkles className="w-8 h-8" />
           </div>
           <h3 className="text-lg font-bold text-white">پرامپتی یافت نشد</h3>
-          <p className="text-xs text-[#F1F5F9]/70 max-w-md mx-auto">
+          <p className="text-xs text-[#F9E8C9]/70 max-w-md mx-auto">
             هنوز پرامپتی با این مشخصات ذخیره نکرده‌اید یا عبارت جستجوی شما مطابقت ندارد. از طریق جادوگر پرامپت ایده‌های خود را بسازید!
           </p>
         </div>
@@ -75,7 +75,7 @@ export const GalleryView: React.FC<GalleryViewProps> = ({ prompts = [], onDelete
           {filteredPrompts.map((item) => (
             <div 
               key={item.id}
-              className="bg-[#1E1B4B] border border-[#8B5CF6]/40 rounded-3xl p-6 shadow-xl flex flex-col justify-between space-y-4 hover:border-pink-500/50 transition-all group"
+              className="bg-[#201658] border border-[#98ABEE]/40 rounded-3xl p-6 shadow-xl flex flex-col justify-between space-y-4 hover:border-pink-500/50 transition-all group"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
@@ -86,7 +86,7 @@ export const GalleryView: React.FC<GalleryViewProps> = ({ prompts = [], onDelete
                     <button
                       onClick={() => onDeletePrompt?.(item.id)}
                       title="حذف پرامپت"
-                      className="text-[#F1F5F9]/50 hover:text-red-400 p-1.5 rounded-lg hover:bg-red-500/10 transition-colors"
+                      className="text-[#F9E8C9]/50 hover:text-red-400 p-1.5 rounded-lg hover:bg-red-500/10 transition-colors"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -94,11 +94,11 @@ export const GalleryView: React.FC<GalleryViewProps> = ({ prompts = [], onDelete
                 </div>
 
                 <div className="space-y-1">
-                  <span className="text-[11px] text-[#F1F5F9]/60 font-bold">ایده خام راحیل:</span>
+                  <span className="text-[11px] text-[#F9E8C9]/60 font-bold">ایده خام راحیل:</span>
                   <p className="text-sm font-bold text-white">«{item.rawIdea}»</p>
                 </div>
 
-                <div className="bg-[#8B5CF6]/15 border border-[#8B5CF6]/30 p-3.5 rounded-2xl space-y-2">
+                <div className="bg-[#98ABEE]/15 border border-[#98ABEE]/30 p-3.5 rounded-2xl space-y-2">
                   <div className="flex items-center justify-between">
                     <span className="text-[11px] text-purple-300 font-bold">پرامپت مهندسی‌شده انگلیسی:</span>
                     <button
@@ -118,7 +118,7 @@ export const GalleryView: React.FC<GalleryViewProps> = ({ prompts = [], onDelete
                       )}
                     </button>
                   </div>
-                  <p className="text-xs font-mono text-[#F1F5F9]/95 bg-[#1E1B4B]/80 p-3 rounded-xl border border-[#8B5CF6]/20 select-all" dir="ltr">
+                  <p className="text-xs font-mono text-[#F9E8C9]/95 bg-[#201658]/80 p-3 rounded-xl border border-[#98ABEE]/20 select-all" dir="ltr">
                     {item.englishPrompt}
                   </p>
                 </div>
@@ -128,7 +128,7 @@ export const GalleryView: React.FC<GalleryViewProps> = ({ prompts = [], onDelete
                   {item.tags.map((tag, idx) => (
                     <span 
                       key={idx}
-                      className="text-[10px] bg-[#8B5CF6]/20 border border-[#8B5CF6]/30 text-purple-200 px-2.5 py-1 rounded-lg flex items-center gap-1"
+                      className="text-[10px] bg-[#98ABEE]/20 border border-[#98ABEE]/30 text-purple-200 px-2.5 py-1 rounded-lg flex items-center gap-1"
                     >
                       <Tag className="w-3 h-3 text-pink-400" />
                       <span>{tag}</span>
@@ -137,7 +137,7 @@ export const GalleryView: React.FC<GalleryViewProps> = ({ prompts = [], onDelete
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-[#8B5CF6]/20 flex items-center justify-between text-xs text-[#F1F5F9]/60">
+              <div className="pt-3 border-t border-[#98ABEE]/20 flex items-center justify-between text-xs text-[#F9E8C9]/60">
                 <span>دسته‌بندی: هوش مصنوعی و طراحی مد</span>
                 <button
                   onClick={() => onSelectPrompt?.(item)}
