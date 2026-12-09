@@ -1,11 +1,5 @@
-import OrganizationServices from "./components/OrganizationServices";
-import userImage1 from './assets/user-image-e651ca0502084ed9aa9e7ece7617726d-1';
 import React, { useState, useEffect } from 'react';
-import { 
-  Sparkles, BookOpen, Layers, Bookmark, Crown, Flame, 
-  Search, CheckCircle, ChevronLeft, ArrowRight, Play, 
-  Plus, Trash2, Copy, Check, Shield, User, HelpCircle, AlertCircle, LogIn, UserPlus
-} from 'lucide-react';
+import { Sparkles, BookOpen, Layers, Bookmark, Crown, Play, LogIn, UserPlus } from 'lucide-react';
 import { initialCourses, initialPrompts } from './data/mockData';
 import { PromptWizard } from './components/PromptWizard';
 import { CourseCatalog } from './components/CourseCatalog';
@@ -14,11 +8,13 @@ import { GalleryView } from './components/GalleryView';
 import { PricingView } from './components/PricingView';
 import { Dashboard } from './components/Dashboard';
 import { AuthModal } from './components/AuthModal';
+import OrganizationServices from './components/OrganizationServices';
+import OrganizationRequestPanel from './components/OrganizationRequestPanel';
+import userImage1 from './assets/user-image-e651ca0502084ed9aa9e7ece7617726d-1';
 
 export default function App() {
   const [currentTab, setCurrentTab] = useState<'dashboard' | 'wizard' | 'courses' | 'player' | 'gallery' | 'pricing'>('dashboard');
   const [activeCourseId, setActiveCourseId] = useState<string>('course-1');
-  const [activeLessonId, setActiveLessonId] = useState<string>('lesson-1-1');
   
   const [prompts, setPrompts] = useState(initialPrompts);
   const [courses, setCourses] = useState(initialCourses);
@@ -27,7 +23,6 @@ export default function App() {
   const [dailyQuota, setDailyQuota] = useState({ used: 3, max: 10 });
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // User Profile state
   const [userProfile, setUserProfile] = useState({
     name: 'راحیل احمدی',
     age: '۱۶',
@@ -36,7 +31,6 @@ export default function App() {
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<'login' | 'signup'>('login');
 
-  // Sync hash navigation
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#/', '');
@@ -102,15 +96,13 @@ export default function App() {
   return (
     <div className="min-h-dvh bg-[#201658] text-[#F9E8C9] flex flex-col font-sans selection:bg-pink-500 selection:text-white" dir="rtl">
       
-      {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 left-6 z-50 bg-[#98ABEE] text-[#201658] px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 border border-white/20 animate-bounce">
+        <div className="fixed bottom-6 start-6 z-50 bg-[#98ABEE] text-[#201658] px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 border border-white/20 animate-bounce">
           <Sparkles className="w-5 h-5 text-pink-300" />
           <span className="text-xs sm:text-sm font-bold">{toastMessage}</span>
         </div>
       )}
 
-      {/* Auth Modal */}
       <AuthModal 
         isOpen={authModalOpen}
         onClose={() => setAuthModalOpen(false)}
@@ -118,12 +110,16 @@ export default function App() {
         onSuccess={handleAuthSuccess}
       />
 
-      {/* Top Navbar */}
       <header className="sticky top-0 z-40 bg-[#201658]/90 backdrop-blur-md border-b border-[#98ABEE]/30 px-4 sm:px-8 py-3">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           
-          {/* Brand Logo & Persona info */}
-          <div className="flex items-center gap-4 cursor-pointer" onClick={() => navigateTo('dashboard')}>
+          <div 
+            role="button"
+            tabIndex={0}
+            onClick={() => navigateTo('dashboard')}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') navigateTo('dashboard'); }}
+            className="flex items-center gap-4 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#98ABEE] rounded-xl p-1"
+          >
             <img src={userImage1} alt="Image" className="w-10 h-10 rounded-2xl shadow-lg shadow-pink-500/30 object-contain" />
             <div>
               <div className="flex items-center gap-2">
@@ -134,7 +130,6 @@ export default function App() {
             </div>
           </div>
 
-          {/* Desktop Nav Items */}
           <nav className="hidden lg:flex items-center gap-1 bg-[#98ABEE]/10 p-1 rounded-2xl border border-[#98ABEE]/30">
             {[
               { id: 'dashboard', label: 'داشبورد', icon: Layers },
@@ -163,7 +158,6 @@ export default function App() {
             })}
           </nav>
 
-          {/* Right Action / Quota / Plan Badge & Auth Buttons */}
           <div className="flex items-center gap-2 sm:gap-3">
             <div className="hidden xl:flex flex-col items-end text-xs">
               <span className="text-[#F9E8C9]/60 text-[10px]">پلن فعلی شما</span>
@@ -188,17 +182,14 @@ export default function App() {
           </div>
 
         </div>
-      {/* Organization Request Panel */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 mt-2">
-        <OrganizationRequestPanel business="پلتفرم ساخت پرامپت برای ساخت تصویر با هوش مصنوعی" />
-      </div>
-<OrganizationServices />
-</header>
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 mt-2">
+          <OrganizationRequestPanel business="پلتفرم ساخت پرامپت برای ساخت تصویر با هوش مصنوعی" />
+        </div>
+        <OrganizationServices />
+      </header>
 
-      {/* Main Container */}
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-8 space-y-8">
         
-        {/* Render Current Tab */}
         {currentTab === 'dashboard' && (
           <Dashboard 
             streak={streak}
@@ -229,7 +220,7 @@ export default function App() {
           <LessonPlayer 
             course={courses.find(c => c.id === activeCourseId) || courses[0]}
             onBack={() => navigateTo('courses')}
-            onCompleteCourse={(courseId) => {
+            onCompleteCourse={(_courseId) => {
               setStreak(s => s + 1);
               showToast('درس تکمیل شد! استریک شما افزایش یافت 🔥');
             }}
@@ -255,7 +246,6 @@ export default function App() {
 
       </main>
 
-      {/* Mobile Bottom Navigation Bar */}
       <div className="lg:hidden sticky bottom-0 z-40 bg-[#201658]/95 backdrop-blur-md border-t border-[#98ABEE]/30 px-2 py-2 flex justify-around items-center">
         {[
           { id: 'dashboard', label: 'داشبورد', icon: Layers },
@@ -283,7 +273,6 @@ export default function App() {
         })}
       </div>
 
-      {/* Footer */}
       <footer className="border-t border-[#98ABEE]/20 py-6 text-center text-xs text-[#F9E8C9]/60 bg-[#201658]/60">
         <p>بهشت پرامپت (Behesht Prompt) • پلتفرم تخصصی هوش مصنوعی برای نوجوانان عزیز ایران 🌸</p>
       </footer>
