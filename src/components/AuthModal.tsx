@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { X, User, Sparkles, Check, Phone, Mail, Calendar, Shield } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { X, User, Sparkles, Check, Mail, Calendar, Shield, Loader2 } from 'lucide-react';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -14,6 +14,49 @@ export function AuthModal({ isOpen, onClose, mode: initialMode, onSuccess }: Aut
   const [age, setAge] = useState('');
   const [contact, setContact] = useState('');
   const [error, setError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  
+  const modalRef = useRef<HTMLDivElement>(null);
+  const firstInputRef = useRef<HTMLInputElement>(null);
+
+  // Focus management and Escape key dismissal
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const timer = setTimeout(() => {
+      firstInputRef.current?.focus();
+    }, 50);
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      } else if (e.key === 'Tab' && modalRef.current) {
+        const focusableElements = modalRef.current.querySelectorAll(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        const firstElement = focusableElements[0] as HTMLElement;
+        const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement;
+
+        if (e.shiftKey) {
+          if (document.activeElement === firstElement) {
+            lastElement?.focus();
+            e.preventDefault();
+          }
+        } else {
+          if (document.activeElement === lastElement) {
+            firstElement?.focus();
+            e.preventDefault();
+          }
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -35,19 +78,34 @@ export function AuthModal({ isOpen, onClose, mode: initialMode, onSuccess }: Aut
     }
 
     setError('');
-    onSuccess({ name: name.trim(), age: age.trim() || '۱۶', contact: contact.trim() });
-    onClose();
+    setIsSubmitting(true);
+
+    setTimeout(() => {
+      setIsSubmitting(false);
+      onSuccess({ name: name.trim(), age: age.trim() || '۱۶', contact: contact.trim() });
+      onClose();
+    }, 600);
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fadeIn" dir="rtl">
-      <div className="relative w-full max-w-md bg-[#201658] border border-[#98ABEE]/30 rounded-3xl p-6 sm:p-8 shadow-2xl text-[#F9E8C9]">
-        
+    <div 
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fadeIn" 
+      dir="rtl"
+      onClick={onClose}
+    >
+      <div 
+        ref={modalRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={mode === 'signup' ? 'ثبت‌نام در بهشت پرامپت' : 'ورود به حساب کاربری'}
+        onClick={(e) => e.stopPropagation()}
+        className="relative w-full max-w-md bg-[#201658] border border-[#98ABEE]/30 rounded-3xl p-6 sm:p-8 shadow-2xl text-[#F9E8C9]"
+      >
         {/* Close Button */}
         <button 
           onClick={onClose}
-          className="absolute top-5 left-5 text-[#F9E8C9]/60 hover:text-white p-2 rounded-full hover:bg-[#98ABEE]/20 transition-all"
-          aria-label="بستن"
+          className="absolute top-5 start-5 text-[#F9E8C9]/60 hover:text-white p-2 rounded-full hover:bg-[#98ABEE]/20 transition-all focus:outline-none focus:ring-2 focus:ring-[#98ABEE]"
+          aria-label="بستن پنجره"
         >
           <X className="w-5 h-5" />
         </button>
@@ -90,7 +148,7 @@ export function AuthModal({ isOpen, onClose, mode: initialMode, onSuccess }: Aut
         </div>
 
         {error && (
-          <div className="mb-4 p-3 rounded-xl bg-pink-500/20 border border-pink-500/40 text-pink-200 text-xs font-medium">
+          <div aria-live="polite" className="mb-4 p-3 rounded-xl bg-pink-500/25 border border-pink-500/40 text-pink-200 text-xs font-medium">
             {error}
           </div>
         )}
@@ -99,57 +157,61 @@ export function AuthModal({ isOpen, onClose, mode: initialMode, onSuccess }: Aut
           
           {/* Name Field */}
           <div>
-            <label className="block text-xs font-bold mb-1.5 text-[#F9E8C9]">نام و نام خانوادگی</label>
+            <label htmlFor="auth-name-input" className="block text-xs font-bold mb-1.5 text-[#F9E8C9]">نام و نام خانوادگی</label>
             <div className="relative">
-              <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#98ABEE]">
+              <span className="absolute start-3.5 top-1/2 -translate-y-1/2 text-[#98ABEE]">
                 <User className="w-4 h-4" />
               </span>
               <input
+                ref={firstInputRef}
+                id="auth-name-input"
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="مثلاً: راحیل احمدی"
-                className="w-full bg-[#1D24CA]/30 border border-[#98ABEE]/30 rounded-xl pr-10 pl-4 py-3 text-xs text-white placeholder-[#F9E8C9]/40 focus:outline-none focus:border-pink-400 transition-all"
+                className="w-full bg-[#1D24CA]/30 border border-[#98ABEE]/30 rounded-xl ps-10 pe-4 py-3 text-xs text-white placeholder-[#F9E8C9]/40 focus:outline-none focus:border-pink-400 transition-all"
                 required
               />
             </div>
           </div>
 
-          {/* Age Field (Only in signup or both) */}
+          {/* Age Field */}
           {mode === 'signup' && (
             <div>
-              <label className="block text-xs font-bold mb-1.5 text-[#F9E8C9]">سن (سال)</label>
+              <label htmlFor="auth-age-input" className="block text-xs font-bold mb-1.5 text-[#F9E8C9]">سن (سال)</label>
               <div className="relative">
-                <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#98ABEE]">
+                <span className="absolute start-3.5 top-1/2 -translate-y-1/2 text-[#98ABEE]">
                   <Calendar className="w-4 h-4" />
                 </span>
                 <input
+                  id="auth-age-input"
                   type="number"
                   min="5"
                   max="100"
                   value={age}
                   onChange={(e) => setAge(e.target.value)}
                   placeholder="مثلاً: ۱۶"
-                  className="w-full bg-[#1D24CA]/30 border border-[#98ABEE]/30 rounded-xl pr-10 pl-4 py-3 text-xs text-white placeholder-[#F9E8C9]/40 focus:outline-none focus:border-pink-400 transition-all"
+                  className="w-full bg-[#1D24CA]/30 border border-[#98ABEE]/30 rounded-xl ps-10 pe-4 py-3 text-xs text-white placeholder-[#F9E8C9]/40 focus:outline-none focus:border-pink-400 transition-all"
                   required
                 />
               </div>
             </div>
           )}
 
-          {/* Contact (Email or Phone) */}
+          {/* Contact Field */}
           <div>
-            <label className="block text-xs font-bold mb-1.5 text-[#F9E8C9]">شماره تماس یا ایمیل</label>
+            <label htmlFor="auth-contact-input" className="block text-xs font-bold mb-1.5 text-[#F9E8C9]">شماره تماس یا ایمیل</label>
             <div className="relative">
-              <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#98ABEE]">
+              <span className="absolute start-3.5 top-1/2 -translate-y-1/2 text-[#98ABEE]">
                 <Mail className="w-4 h-4" />
               </span>
               <input
+                id="auth-contact-input"
                 type="text"
                 value={contact}
                 onChange={(e) => setContact(e.target.value)}
                 placeholder="09123456789 یا email@site.com"
-                className="w-full bg-[#1D24CA]/30 border border-[#98ABEE]/30 rounded-xl pr-10 pl-4 py-3 text-xs text-white placeholder-[#F9E8C9]/40 focus:outline-none focus:border-pink-400 transition-all"
+                className="w-full bg-[#1D24CA]/30 border border-[#98ABEE]/30 rounded-xl ps-10 pe-4 py-3 text-xs text-white placeholder-[#F9E8C9]/40 focus:outline-none focus:border-pink-400 transition-all"
                 required
               />
             </div>
@@ -157,10 +219,20 @@ export function AuthModal({ isOpen, onClose, mode: initialMode, onSuccess }: Aut
 
           <button
             type="submit"
-            className="w-full mt-2 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white py-3.5 rounded-xl text-xs font-black shadow-lg shadow-pink-500/30 transition-all flex items-center justify-center gap-2"
+            disabled={isSubmitting}
+            className="w-full mt-2 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 disabled:opacity-60 text-white py-3.5 rounded-xl text-xs font-black shadow-lg shadow-pink-500/30 transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
-            <Check className="w-4 h-4" />
-            <span>{mode === 'signup' ? 'تکمیل ثبت‌نام و شروع یادگیری' : 'ورود به حساب کاربری'}</span>
+            {isSubmitting ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin" />
+                <span>لطفاً صبر کنید...</span>
+              </>
+            ) : (
+              <>
+                <Check className="w-4 h-4" />
+                <span>{mode === 'signup' ? 'تکمیل ثبت‌نام و شروع یادگیری' : 'ورود به حساب کاربری'}</span>
+              </>
+            )}
           </button>
         </form>
 

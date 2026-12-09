@@ -1,4 +1,5 @@
 import OrganizationServices from "./components/OrganizationServices";
+import userImage1 from './assets/user-image-e651ca0502084ed9aa9e7ece7617726d-1';
 import React, { useState, useEffect } from 'react';
 import { 
   Sparkles, BookOpen, Layers, Bookmark, Crown, Flame, 
@@ -123,9 +124,7 @@ export default function App() {
           
           {/* Brand Logo & Persona info */}
           <div className="flex items-center gap-4 cursor-pointer" onClick={() => navigateTo('dashboard')}>
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-pink-500 to-[#98ABEE] flex items-center justify-center shadow-lg shadow-pink-500/30">
-              <Sparkles className="w-5 h-5 text-white" />
-            </div>
+            <img src={userImage1} alt="Image" className="w-10 h-10 rounded-2xl shadow-lg shadow-pink-500/30 object-contain" />
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-base sm:text-lg font-black tracking-tight text-white">بهشت پرامپت</h1>
@@ -189,7 +188,11 @@ export default function App() {
           </div>
 
         </div>
-      <OrganizationServices business={"پلتفرم ساخت پرامپت برای ساخت تصویر با هو"} />
+      {/* Organization Request Panel */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 mt-2">
+        <OrganizationRequestPanel business="پلتفرم ساخت پرامپت برای ساخت تصویر با هوش مصنوعی" />
+      </div>
+<OrganizationServices />
 </header>
 
       {/* Main Container */}
