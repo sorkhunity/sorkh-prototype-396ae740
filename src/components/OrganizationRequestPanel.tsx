@@ -76,14 +76,51 @@ export function OrganizationRequestNotifications() {
   }, []);
 
   useEffect(() => { if (open && dialog.current && !dialog.current.open) dialog.current.showModal(); }, [open]);
-  const close = () => { for (const row of rows) dismissed.current.add(row.id + row.revision); setOpen(false); };
+  const close = () => { for (const row of rows) dismissed.current.add(row.id + row.revision); setOpen(false); if (dialog.current?.open) dialog.current.close(); };
   const markSeen = async (row: Request) => {
     try { await db().update("organization_requests", row.id, { action: "seen" }); setRows((previous) => previous.map((item) => item.id === row.id ? { ...item, requester_seen_status: item.status, requester_seen_revision: item.revision } : item)); }
     catch { setError("ثبت مشاهدهٔ اعلان انجام نشد؛ دوباره تلاش کنید."); }
   };
   const unread = rows.filter((row) => row.revision !== row.requester_seen_revision).length;
 
-  return null;
+  return <div className="mt-2 flex items-center justify-end">
+    <button type="button" onClick={() => setOpen(true)} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#1D24CA]/20 hover:bg-[#1D24CA]/30 text-[#F9E8C9] border border-[#98ABEE]/30 px-3.5 py-2 text-xs font-bold transition-all shadow-sm">
+      <Bell className="w-4 h-4 text-[#98ABEE]" />
+      <span>درخواست‌های من</span>
+      {unread > 0 && <span className="bg-[#98ABEE] text-[#201658] text-[10px] px-1.5 py-0.2 rounded-full font-black">{unread}</span>}
+    </button>
+    {createPortal(
+      <dialog ref={dialog} onClose={close} className="organization-services-dialog rounded-2xl bg-[#201658] text-[#F9E8C9] p-6 border border-[#98ABEE]/30 shadow-2xl backdrop:bg-black/70">
+        <div className="flex items-center justify-between border-b border-[#98ABEE]/20 pb-4">
+          <h3 className="text-base font-black flex items-center gap-2 text-white">
+            <Bell className="w-5 h-5 text-[#98ABEE]" />
+            <span>پیگیری درخواست‌های سازمانی من</span>
+          </h3>
+          <button type="button" onClick={close} className="rounded-xl p-1 text-[#F9E8C9]/70 hover:text-white hover:bg-[#98ABEE]/20 transition-all">
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+        <div className="mt-4 max-h-[65vh] space-y-4 overflow-y-auto pe-1">
+          {error && <p role="alert" className="text-sm text-red-300 bg-red-950/50 p-3 rounded-xl border border-red-500/30">{error}</p>}
+          {loading && !loaded ? <p className="text-sm text-[#F9E8C9]/70 py-6 text-center animate-pulse">در حال دریافت درخواست‌ها…</p> : rows.length === 0 ? <p className="text-sm text-[#F9E8C9]/70 py-8 text-center">هنوز هیچ درخواستی ثبت نکرده‌اید.</p> : rows.map(row => <article key={row.id} className="rounded-xl border border-[#98ABEE]/20 bg-[#1D24CA]/10 p-4 space-y-3">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-bold text-[#98ABEE]">کد: {row.id.slice(0, 8)}…</span>
+              <span className="bg-[#1D24CA]/30 px-2 py-1 rounded-md text-[#F9E8C9] font-medium">{labels[row.status] || row.status}</span>
+            </div>
+            {row.services && <p className="text-xs text-[#F9E8C9]/90 font-medium">خدمات: {row.services.join("، ")}</p>}
+            {row.owner_note && <p className="text-xs bg-[#201658]/60 p-2.5 rounded-lg border border-[#98ABEE]/20 text-[#F9E8C9]">یادداشت مدیر: {row.owner_note}</p>}
+            {row.delivery_url && <a href={row.delivery_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs text-[#98ABEE] hover:underline font-bold"><span>دریافت خروجی یا خدمات</span><ExternalLink className="w-3.5 h-3.5" /></a>}
+            <RequestDetails row={row} />
+            {row.revision !== row.requester_seen_revision && <button type="button" onClick={() => void markSeen(row)} className="text-xs text-[#98ABEE] underline hover:text-white">تأیید خواندن تغییرات</button>}
+          </article>)}
+        </div>
+        <div className="mt-6 flex justify-end pt-3 border-t border-[#98ABEE]/20">
+          <button type="button" onClick={close} className="rounded-xl bg-[#98ABEE] text-[#201658] px-5 py-2.5 text-xs font-bold hover:bg-white transition-all">بستن پنجره</button>
+        </div>
+      </dialog>,
+      document.body
+    )}
+  </div>;
 }
 
 export default function OrganizationRequestPanel() {
