@@ -112,7 +112,7 @@ export function AuthModal({ isOpen, onClose, mode: initialMode, onSuccess }: Aut
 
         {/* Header */}
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-pink-500 to-[#98ABEE] flex items-center justify-center shadow-lg shadow-pink-500/30">
+          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#1D24CA] to-[#98ABEE] flex items-center justify-center shadow-lg shadow-[#1D24CA]/30">
             <Sparkles className="w-6 h-6 text-white" />
           </div>
           <div>
@@ -148,7 +148,7 @@ export function AuthModal({ isOpen, onClose, mode: initialMode, onSuccess }: Aut
         </div>
 
         {error && (
-          <div aria-live="polite" className="mb-4 p-3 rounded-xl bg-pink-500/25 border border-pink-500/40 text-pink-200 text-xs font-medium">
+          <div aria-live="polite" className="mb-4 p-3 rounded-xl bg-[#1D24CA]/25 border border-[#1D24CA]/40 text-[#98ABEE] text-xs font-medium">
             {error}
           </div>
         )}
@@ -169,7 +169,7 @@ export function AuthModal({ isOpen, onClose, mode: initialMode, onSuccess }: Aut
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="مثلاً: راحیل احمدی"
-                className="w-full bg-[#1D24CA]/30 border border-[#98ABEE]/30 rounded-xl ps-10 pe-4 py-3 text-xs text-white placeholder-[#F9E8C9]/40 focus:outline-none focus:border-pink-400 transition-all"
+                className="w-full bg-[#1D24CA]/30 border border-[#98ABEE]/30 rounded-xl ps-10 pe-4 py-3 text-xs text-white placeholder-[#F9E8C9]/40 focus:outline-none focus:border-[#1D24CA] transition-all"
                 required
               />
             </div>
@@ -191,7 +191,7 @@ export function AuthModal({ isOpen, onClose, mode: initialMode, onSuccess }: Aut
                   value={age}
                   onChange={(e) => setAge(e.target.value)}
                   placeholder="مثلاً: ۱۶"
-                  className="w-full bg-[#1D24CA]/30 border border-[#98ABEE]/30 rounded-xl ps-10 pe-4 py-3 text-xs text-white placeholder-[#F9E8C9]/40 focus:outline-none focus:border-pink-400 transition-all"
+                  className="w-full bg-[#1D24CA]/30 border border-[#98ABEE]/30 rounded-xl ps-10 pe-4 py-3 text-xs text-white placeholder-[#F9E8C9]/40 focus:outline-none focus:border-[#1D24CA] transition-all"
                   required
                 />
               </div>
@@ -211,7 +211,7 @@ export function AuthModal({ isOpen, onClose, mode: initialMode, onSuccess }: Aut
                 value={contact}
                 onChange={(e) => setContact(e.target.value)}
                 placeholder="09123456789 یا email@site.com"
-                className="w-full bg-[#1D24CA]/30 border border-[#98ABEE]/30 rounded-xl ps-10 pe-4 py-3 text-xs text-white placeholder-[#F9E8C9]/40 focus:outline-none focus:border-pink-400 transition-all"
+                className="w-full bg-[#1D24CA]/30 border border-[#98ABEE]/30 rounded-xl ps-10 pe-4 py-3 text-xs text-white placeholder-[#F9E8C9]/40 focus:outline-none focus:border-[#1D24CA] transition-all"
                 required
               />
             </div>
@@ -220,7 +220,7 @@ export function AuthModal({ isOpen, onClose, mode: initialMode, onSuccess }: Aut
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full mt-2 bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 disabled:opacity-60 text-white py-3.5 rounded-xl text-xs font-black shadow-lg shadow-pink-500/30 transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full mt-2 bg-gradient-to-r from-[#1D24CA] to-[#1D24CA] hover:from-[#1D24CA] hover:to-[#201658] disabled:opacity-60 text-white py-3.5 rounded-xl text-xs font-black shadow-lg shadow-[#1D24CA]/30 transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             {isSubmitting ? (
               <>
@@ -238,7 +238,7 @@ export function AuthModal({ isOpen, onClose, mode: initialMode, onSuccess }: Aut
 
         <div className="mt-6 text-center">
           <p className="text-[11px] text-[#F9E8C9]/60 flex items-center justify-center gap-1">
-            <Shield className="w-3.5 h-3.5 text-pink-400" />
+            <Shield className="w-3.5 h-3.5 text-[#1D24CA]" />
             <span>اطلاعات شما نزد ما کاملاً محفوظ و امن است.</span>
           </p>
         </div>

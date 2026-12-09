@@ -94,11 +94,11 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-dvh bg-[#201658] text-[#F9E8C9] flex flex-col font-sans selection:bg-pink-500 selection:text-white" dir="rtl">
+    <div className="min-h-dvh bg-[#201658] text-[#F9E8C9] flex flex-col font-sans selection:bg-[#1D24CA] selection:text-white" dir="rtl">
       
       {toastMessage && (
         <div className="fixed bottom-6 start-6 z-50 bg-[#98ABEE] text-[#201658] px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 border border-white/20 animate-bounce">
-          <Sparkles className="w-5 h-5 text-pink-300" />
+          <Sparkles className="w-5 h-5 text-[#98ABEE]" />
           <span className="text-xs sm:text-sm font-bold">{toastMessage}</span>
         </div>
       )}
@@ -120,13 +120,13 @@ export default function App() {
             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') navigateTo('dashboard'); }}
             className="flex items-center gap-4 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#98ABEE] rounded-xl p-1"
           >
-            <img src={userImage1} alt="Image" className="w-10 h-10 rounded-2xl shadow-lg shadow-pink-500/30 object-contain" />
+            <img src={userImage1} alt="Image" className="w-10 h-10 rounded-2xl shadow-lg shadow-[#1D24CA]/30 object-contain" />
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-base sm:text-lg font-black tracking-tight text-white">بهشت پرامپت</h1>
-                <span className="text-[10px] bg-pink-500/20 text-pink-300 px-2 py-0.5 rounded-full border border-pink-500/30 font-bold hidden sm:inline-block">نسخه نوجوانان</span>
+                <span className="text-[10px] bg-[#1D24CA]/20 text-[#98ABEE] px-2 py-0.5 rounded-full border border-[#1D24CA]/30 font-bold hidden sm:inline-block">نسخه نوجوانان</span>
               </div>
-              <p className="text-[11px] text-[#F9E8C9]/70">سلام {userProfile.name} ({userProfile.age} ساله) • استریک: <span className="text-pink-400 font-bold">{streak} روز</span> 🔥</p>
+              <p className="text-[11px] text-[#F9E8C9]/70">سلام {userProfile.name} ({userProfile.age} ساله) • استریک: <span className="text-[#1D24CA] font-bold">{streak} روز</span> 🔥</p>
             </div>
           </div>
 
@@ -161,12 +161,12 @@ export default function App() {
           <div className="flex items-center gap-2 sm:gap-3">
             <div className="hidden xl:flex flex-col items-end text-xs">
               <span className="text-[#F9E8C9]/60 text-[10px]">پلن فعلی شما</span>
-              <span className="text-pink-400 font-bold">{userPlan}</span>
+              <span className="text-[#1D24CA] font-bold">{userPlan}</span>
             </div>
             
             <button
               onClick={() => { setAuthMode('login'); setAuthModalOpen(true); }}
-              className="bg-[#98ABEE]/20 hover:bg-[#98ABEE]/30 text-[#F9E8C9] border border-[#98ABEE]/40 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all"
+              className="bg-[#98ABEE]/20 hover:bg-[#98ABEE]/30 text-[#201658] border border-[#98ABEE]/40 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all"
             >
               <LogIn className="w-3.5 h-3.5" />
               <span>ورود</span>
@@ -174,7 +174,7 @@ export default function App() {
 
             <button
               onClick={() => { setAuthMode('signup'); setAuthModalOpen(true); }}
-              className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-3.5 py-2 rounded-xl text-xs font-black shadow-lg shadow-pink-500/25 flex items-center gap-1.5 transition-all"
+              className="bg-gradient-to-r from-[#1D24CA] to-[#1D24CA] hover:from-[#1D24CA] hover:to-[#201658] text-white px-3.5 py-2 rounded-xl text-xs font-black shadow-lg shadow-[#1D24CA]/25 flex items-center gap-1.5 transition-all"
             >
               <UserPlus className="w-3.5 h-3.5" />
               <span>ثبت‌نام</span>
@@ -262,7 +262,7 @@ export default function App() {
               onClick={() => navigateTo(item.id as any)}
               className={`flex flex-col items-center gap-1 p-2 rounded-xl text-[10px] font-bold transition-all ${
                 isActive
-                  ? 'text-pink-400 bg-[#98ABEE]/20'
+                  ? 'text-[#1D24CA] bg-[#98ABEE]/20'
                   : 'text-[#F9E8C9]/70 hover:text-white'
               }`}
             >
