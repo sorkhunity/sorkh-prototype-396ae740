@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { 
   Sparkles, BookOpen, Layers, Bookmark, Crown, Flame, 
   Search, CheckCircle, ChevronLeft, ArrowRight, Play, 
-  Plus, Trash2, Copy, Check, Shield, User, HelpCircle, AlertCircle
+  Plus, Trash2, Copy, Check, Shield, User, HelpCircle, AlertCircle, LogIn, UserPlus
 } from 'lucide-react';
 import { initialCourses, initialPrompts } from './data/mockData';
 import { PromptWizard } from './components/PromptWizard';
@@ -12,6 +12,7 @@ import { LessonPlayer } from './components/LessonPlayer';
 import { GalleryView } from './components/GalleryView';
 import { PricingView } from './components/PricingView';
 import { Dashboard } from './components/Dashboard';
+import { AuthModal } from './components/AuthModal';
 
 export default function App() {
   const [currentTab, setCurrentTab] = useState<'dashboard' | 'wizard' | 'courses' | 'player' | 'gallery' | 'pricing'>('dashboard');
@@ -24,6 +25,15 @@ export default function App() {
   const [userPlan, setUserPlan] = useState('حرفه‌ای پرو (راحیل)');
   const [dailyQuota, setDailyQuota] = useState({ used: 3, max: 10 });
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  // User Profile state
+  const [userProfile, setUserProfile] = useState({
+    name: 'راحیل احمدی',
+    age: '۱۶',
+    contact: 'rahil@example.com'
+  });
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authMode, setAuthMode] = useState<'login' | 'signup'>('login');
 
   // Sync hash navigation
   useEffect(() => {
@@ -83,6 +93,11 @@ export default function App() {
     showToast(`اشتراک ${planName} با موفقیت فعال شد! 🎉`);
   };
 
+  const handleAuthSuccess = (data: { name: string; age: string; contact: string }) => {
+    setUserProfile(data);
+    showToast(`خوش آمدید، ${data.name}! اطلاعات شما ثبت شد. ✨`);
+  };
+
   return (
     <div className="min-h-dvh bg-[#201658] text-[#F9E8C9] flex flex-col font-sans selection:bg-pink-500 selection:text-white" dir="rtl">
       
@@ -93,6 +108,14 @@ export default function App() {
           <span className="text-xs sm:text-sm font-bold">{toastMessage}</span>
         </div>
       )}
+
+      {/* Auth Modal */}
+      <AuthModal 
+        isOpen={authModalOpen}
+        onClose={() => setAuthModalOpen(false)}
+        mode={authMode}
+        onSuccess={handleAuthSuccess}
+      />
 
       {/* Top Navbar */}
       <header className="sticky top-0 z-40 bg-[#201658]/90 backdrop-blur-md border-b border-[#98ABEE]/30 px-4 sm:px-8 py-3">
@@ -108,7 +131,7 @@ export default function App() {
                 <h1 className="text-base sm:text-lg font-black tracking-tight text-white">بهشت پرامپت</h1>
                 <span className="text-[10px] bg-pink-500/20 text-pink-300 px-2 py-0.5 rounded-full border border-pink-500/30 font-bold hidden sm:inline-block">نسخه نوجوانان</span>
               </div>
-              <p className="text-[11px] text-[#F9E8C9]/70">سلام راحیل (۱۶ ساله، اصفهان) • استریک: <span className="text-pink-400 font-bold">{streak} روز</span> 🔥</p>
+              <p className="text-[11px] text-[#F9E8C9]/70">سلام {userProfile.name} ({userProfile.age} ساله) • استریک: <span className="text-pink-400 font-bold">{streak} روز</span> 🔥</p>
             </div>
           </div>
 
@@ -141,19 +164,27 @@ export default function App() {
             })}
           </nav>
 
-          {/* Right Action / Quota / Plan Badge */}
-          <div className="flex items-center gap-3">
-            <div className="hidden sm:flex flex-col items-end text-xs">
+          {/* Right Action / Quota / Plan Badge & Auth Buttons */}
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="hidden xl:flex flex-col items-end text-xs">
               <span className="text-[#F9E8C9]/60 text-[10px]">پلن فعلی شما</span>
               <span className="text-pink-400 font-bold">{userPlan}</span>
             </div>
             
             <button
-              onClick={() => navigateTo('pricing')}
-              className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-4 py-2 rounded-xl text-xs font-black shadow-lg shadow-pink-500/25 flex items-center gap-1.5 transition-all"
+              onClick={() => { setAuthMode('login'); setAuthModalOpen(true); }}
+              className="bg-[#98ABEE]/20 hover:bg-[#98ABEE]/30 text-[#F9E8C9] border border-[#98ABEE]/40 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all"
             >
-              <Crown className="w-4 h-4" />
-              <span>ارتقا پلن</span>
+              <LogIn className="w-3.5 h-3.5" />
+              <span>ورود</span>
+            </button>
+
+            <button
+              onClick={() => { setAuthMode('signup'); setAuthModalOpen(true); }}
+              className="bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white px-3.5 py-2 rounded-xl text-xs font-black shadow-lg shadow-pink-500/25 flex items-center gap-1.5 transition-all"
+            >
+              <UserPlus className="w-3.5 h-3.5" />
+              <span>ثبت‌نام</span>
             </button>
           </div>
 
