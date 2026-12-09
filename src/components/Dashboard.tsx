@@ -29,7 +29,7 @@ export const Dashboard: React.FC<DashboardProps> = ({ streak, dailyQuota = {}, c
               <span>خوش آمدید، راحیل عزیز! (سطح: طراح جوان پرامپت)</span>
             </div>
             <h1 className="text-3xl sm:text-4xl font-black tracking-tight">
-              امروز چه شاهکاری با <span className="text-[#98ABEE]">هوش مصنوعی</span> خلق کنیم؟
+              امروز چه شاهکاری با <span className="text-[#F9E8C9]">هوش مصنوعی</span> خلق کنیم؟
             </h1>
             <p className="text-white/80 text-sm sm:text-base leading-relaxed">
               با جادوگر پرامپت بهشت، ایده‌های ذهنی‌ات را به تصاویر خیره‌کننده گوچی و انیمیشن‌های بی‌نظیر تبدیل کن.
