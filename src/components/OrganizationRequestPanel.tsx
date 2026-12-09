@@ -83,32 +83,7 @@ export function OrganizationRequestNotifications() {
   };
   const unread = rows.filter((row) => row.revision !== row.requester_seen_revision).length;
 
-  return <>
-    <button type="button" onClick={() => { setOpen(true); setLoading(!loaded); }} aria-label="درخواست‌های من" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-current/20 px-3 text-sm">
-      <Bell className="size-4" />درخواست‌های من{unread > 0 && <span>{(unread ?? 0).toLocaleString("fa")}</span>}
-    </button>
-    {open && createPortal(<dialog ref={dialog} onCancel={(event) => { event.preventDefault(); close(); }} aria-label="اعلان خدمات سازمانی" className="organization-request-dialog fixed inset-0 m-auto max-h-[85dvh] w-[min(620px,calc(100%-2rem))] overflow-y-auto rounded-lg border border-border bg-background p-5 text-foreground" dir="rtl">
-      <style>{".organization-request-dialog{--background:#ffffff;--foreground:#201658;--primary:#1D24CA;--primary-foreground:#ffffff;--border:#98ABEE;--input:#98ABEE;--muted-foreground:#1D24CA;background:var(--background);color:var(--foreground)}.organization-request-dialog{width:min(620px,calc(100vw - 2rem));max-width:calc(100vw - 2rem);left:0;right:0;margin:auto}.organization-request-dialog :is(h2,h3,h4,p,li,button,label,input,textarea,select){color:var(--foreground)}.organization-request-dialog a{background:var(--primary);color:var(--primary-foreground)}"}</style>
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="font-bold">درخواست‌های خدمات سازمانی</h2>
-        <button type="button" onClick={close} aria-label="بستن اعلان" className="grid size-11 place-items-center"><X className="size-5" /></button>
-      </div>
-      {loading && <p role="status" className="py-4">در حال دریافت…</p>}
-      {error && <p role="alert" className="py-4 text-sm">{error}</p>}
-      {!error && loaded && !rows.length && <p className="py-8 text-sm">هنوز درخواستی ثبت نکرده‌اید.</p>}
-      <div className="mt-4 space-y-5">
-        {rows.map((row) => <article key={row.id} className="border-t border-border pt-4">
-          <h3 className="font-semibold">{row.organization_name}</h3>
-          <p className="mt-2 text-sm font-medium">{labels[row.status] || row.status}</p>
-          <ul className="mt-2 space-y-1 text-sm">{row.services.map((service) => <li key={service}>{service}</li>)}</ul>
-          {row.owner_note && <p className="mt-3 whitespace-pre-wrap text-sm leading-7">{row.owner_note}</p>}
-          {row.status === "delivered" && row.delivery_url && <a href={row.delivery_url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg bg-primary px-4 text-sm text-primary-foreground"><ExternalLink className="size-4" />ورود به خدمات سازمان</a>}
-          <RequestDetails row={row} />
-          {row.revision !== row.requester_seen_revision && <button type="button" onClick={() => void markSeen(row)} className="mt-3 block min-h-11 text-sm underline">مشاهده شد</button>}
-        </article>)}
-      </div>
-    </dialog>, document.body)}
-  </>;
+  return null;
 }
 
 export default function OrganizationRequestPanel() {
