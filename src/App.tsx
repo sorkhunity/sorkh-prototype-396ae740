@@ -126,7 +126,6 @@ export default function App() {
                 <h1 className="text-base sm:text-lg font-black tracking-tight text-white">بهشت پرامپت</h1>
                 <span className="text-[10px] bg-[#1D24CA]/20 text-[#98ABEE] px-2 py-0.5 rounded-full border border-[#1D24CA]/30 font-bold hidden sm:inline-block">نسخه نوجوانان</span>
               </div>
-              <p className="text-[11px] text-[#F9E8C9]/70">سلام {userProfile.name} ({userProfile.age} ساله) • استریک: <span className="text-[#1D24CA] font-bold">{streak} روز</span> 🔥</p>
             </div>
           </div>
 
