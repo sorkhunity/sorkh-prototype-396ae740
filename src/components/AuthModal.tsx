@@ -1,265 +1,178 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { X, User, Sparkles, Check, Mail, Calendar, Shield, Loader2 } from 'lucide-react';
+import React, { useState } from 'react';
+import { X, Phone, User, Mail, Calendar, ShieldCheck, Sparkles } from 'lucide-react';
+import { UserProfile } from '../types';
 
 interface AuthModalProps {
   isOpen: boolean;
   onClose: () => void;
-  mode: 'login' | 'signup';
-  onSuccess: (userData: { name: string; age: string; contact: string }) => void;
+  onLogin: (user: UserProfile, isAdmin: boolean) => void;
 }
 
-export function AuthModal({ isOpen, onClose, mode: initialMode, onSuccess }: AuthModalProps) {
-  const [mode, setMode] = useState<'login' | 'signup'>(initialMode);
-  const [name, setName] = useState('');
-  const [age, setAge] = useState('');
-  const [contact, setContact] = useState('');
+export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose, onLogin }) => {
+  const [isRegister, setIsRegister] = useState(false);
+  const [phone, setPhone] = useState('');
+  const [name, setName] = useState('راحیل احمدی');
+  const [age, setAge] = useState('16');
+  const [email, setEmail] = useState('rahil@prompt.ir');
   const [error, setError] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  
-  const modalRef = useRef<HTMLDivElement>(null);
-  const firstInputRef = useRef<HTMLInputElement>(null);
-
-  // Focus management and Escape key dismissal
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const timer = setTimeout(() => {
-      firstInputRef.current?.focus();
-    }, 50);
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-      } else if (e.key === 'Tab' && modalRef.current) {
-        const focusableElements = modalRef.current.querySelectorAll(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-        );
-        const firstElement = focusableElements[0] as HTMLElement;
-        const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement;
-
-        if (e.shiftKey) {
-          if (document.activeElement === firstElement) {
-            lastElement?.focus();
-            e.preventDefault();
-          }
-        } else {
-          if (document.activeElement === lastElement) {
-            firstElement?.focus();
-            e.preventDefault();
-          }
-        }
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const cleanContact = contact.trim();
-    const cleanName = name.trim();
+    const cleanPhone = phone.trim();
+    if (!cleanPhone) {
+      setError('لطفا شماره تلفن خود را وارد کنید');
+      return;
+    }
 
-    if (mode === 'login') {
-      if (!cleanContact) {
-        setError('لطفاً شماره تماس یا ایمیل خود را وارد کنید.');
-        return;
+    const isAdmin = cleanPhone === '09934814801';
+
+    const userProfile: UserProfile = {
+      id: isAdmin ? 'admin-09934814801' : `user-${Date.now()}`,
+      name: isAdmin ? 'مدیر سیستم (بهشت پرامپت)' : (name.trim() || 'کاربر مهمان'),
+      phone: cleanPhone,
+      email: email.trim() || 'user@prompt.ir',
+      age: age.trim() || '16',
+      plan: isAdmin ? 'پرو ویژه' : 'رایگان',
+      streak: 7,
+      role: isAdmin ? 'admin' : 'member',
+      createdAt: new Date().toISOString()
+    };
+
+    // Save registered users list in localStorage for Admin Panel
+    try {
+      const existingRaw = localStorage.getItem('behesht_registered_users');
+      const users: UserProfile[] = existingRaw ? JSON.parse(existingRaw) : [];
+      if (!users.some(u => u.phone === cleanPhone)) {
+        users.push(userProfile);
+        localStorage.setItem('behesht_registered_users', JSON.stringify(users));
       }
-      setError('');
-      setIsSubmitting(true);
-      setTimeout(() => {
-        setIsSubmitting(false);
-        onSuccess({ name: cleanName || (cleanContact === '09934814801' ? 'مدیر سیستم (راحیل)' : 'کاربر گرامی'), age: '۲۰', contact: cleanContact });
-        onClose();
-      }, 400);
-      return;
+    } catch (err) {
+      console.error('Failed to save user', err);
     }
 
-    if (!cleanName) {
-      setError('لطفاً نام و نام خانوادگی خود را وارد کنید.');
-      return;
-    }
-    if (!age.trim() || isNaN(Number(age))) {
-      setError('لطفاً سن خود را به عدد وارد کنید.');
-      return;
-    }
-    if (!cleanContact) {
-      setError('لطفاً شماره تماس یا ایمیل خود را وارد کنید.');
-      return;
-    }
-
-    setError('');
-    setIsSubmitting(true);
-
-    setTimeout(() => {
-      setIsSubmitting(false);
-      onSuccess({ name: cleanName, age: age.trim() || '۱۶', contact: cleanContact });
-      onClose();
-    }, 400);
+    onLogin?.(userProfile, isAdmin);
+    onClose?.();
   };
 
   return (
-    <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fadeIn" 
-      dir="rtl"
-      onClick={onClose}
-    >
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm" dir="rtl">
       <div 
-        ref={modalRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label={mode === 'signup' ? 'ثبت‌نام در بهشت پرامپت' : 'ورود به حساب کاربری'}
-        onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-md bg-[#201658] border border-[#98ABEE]/30 rounded-3xl p-6 sm:p-8 shadow-2xl text-[#F9E8C9]"
+        role="dialog" 
+        aria-modal="true" 
+        aria-label="ورود و ثبت نام"
+        className="bg-[#201658] border border-[#98ABEE]/40 w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-2xl relative text-white space-y-6 animate-in fade-in zoom-in duration-200"
       >
-        {/* Close Button */}
         <button 
           onClick={onClose}
-          className="absolute top-5 start-5 text-[#F9E8C9]/60 hover:text-white p-2 rounded-full hover:bg-[#98ABEE]/20 transition-all focus:outline-none focus:ring-2 focus:ring-[#98ABEE]"
-          aria-label="بستن پنجره"
+          aria-label="بستن"
+          className="absolute start-6 top-6 w-9 h-9 rounded-xl bg-[#98ABEE]/10 hover:bg-[#98ABEE]/20 flex items-center justify-center text-[#98ABEE] transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
 
-        {/* Header */}
-        <div className="flex items-center gap-3 mb-6">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#1D24CA] to-[#98ABEE] flex items-center justify-center shadow-lg shadow-[#1D24CA]/30">
-            <Sparkles className="w-6 h-6 text-white" />
+        <div className="text-center space-y-2">
+          <div className="w-14 h-14 rounded-2xl bg-[#1D24CA]/30 border border-[#98ABEE]/40 flex items-center justify-center mx-auto text-[#98ABEE]">
+            <ShieldCheck className="w-7 h-7" />
           </div>
-          <div>
-            <h2 className="text-xl font-black text-white">
-              {mode === 'signup' ? 'ثبت‌نام در بهشت پرامپت' : 'ورود به حساب کاربری'}
-            </h2>
-            <p className="text-xs text-[#F9E8C9]/70">
-              {mode === 'signup' ? 'حساب خود را بسازید و از امکانات هوش مصنوعی لذت ببرید' : 'به حساب کاربری خود خوش آمدید'}
-            </p>
-          </div>
-        </div>
-
-        {/* Mode Switcher Tabs */}
-        <div className="grid grid-cols-2 gap-2 bg-[#1D24CA]/50 p-1 rounded-2xl mb-6 border border-[#98ABEE]/20">
-          <button
-            type="button"
-            onClick={() => { setMode('login'); setError(''); }}
-            className={`py-2.5 text-xs font-bold rounded-xl transition-all ${
-              mode === 'login' ? 'bg-[#98ABEE] text-[#201658] shadow' : 'text-[#F9E8C9]/70 hover:text-white'
-            }`}
-          >
-            ورود
-          </button>
-          <button
-            type="button"
-            onClick={() => { setMode('signup'); setError(''); }}
-            className={`py-2.5 text-xs font-bold rounded-xl transition-all ${
-              mode === 'signup' ? 'bg-[#98ABEE] text-[#201658] shadow' : 'text-[#F9E8C9]/70 hover:text-white'
-            }`}
-          >
-            ثبت‌نام
-          </button>
-        </div>
-
-        {error && (
-          <div aria-live="polite" className="mb-4 p-3 rounded-xl bg-[#1D24CA]/25 border border-[#1D24CA]/40 text-[#98ABEE] text-xs font-medium">
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          
-          {/* Name Field */}
-          <div>
-            <label htmlFor="auth-name-input" className="block text-xs font-bold mb-1.5 text-[#F9E8C9]">نام و نام خانوادگی</label>
-            <div className="relative">
-              <span className="absolute start-3.5 top-1/2 -translate-y-1/2 text-[#98ABEE]">
-                <User className="w-4 h-4" />
-              </span>
-              <input
-                ref={firstInputRef}
-                id="auth-name-input"
-                type="text"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="مثلاً: راحیل احمدی"
-                className="w-full bg-[#1D24CA]/30 border border-[#98ABEE]/30 rounded-xl ps-10 pe-4 py-3 text-xs text-white placeholder-[#F9E8C9]/40 focus:outline-none focus:border-[#1D24CA] transition-all"
-                required
-              />
-            </div>
-          </div>
-
-          {/* Age Field */}
-          {mode === 'signup' && (
-            <div>
-              <label htmlFor="auth-age-input" className="block text-xs font-bold mb-1.5 text-[#F9E8C9]">سن (سال)</label>
-              <div className="relative">
-                <span className="absolute start-3.5 top-1/2 -translate-y-1/2 text-[#98ABEE]">
-                  <Calendar className="w-4 h-4" />
-                </span>
-                <input
-                  id="auth-age-input"
-                  type="number"
-                  min="5"
-                  max="100"
-                  value={age}
-                  onChange={(e) => setAge(e.target.value)}
-                  placeholder="مثلاً: ۱۶"
-                  className="w-full bg-[#1D24CA]/30 border border-[#98ABEE]/30 rounded-xl ps-10 pe-4 py-3 text-xs text-white placeholder-[#F9E8C9]/40 focus:outline-none focus:border-[#1D24CA] transition-all"
-                  required
-                />
-              </div>
-            </div>
-          )}
-
-          {/* Contact Field */}
-          <div>
-            <label htmlFor="auth-contact-input" className="block text-xs font-bold mb-1.5 text-[#F9E8C9]">شماره تماس یا ایمیل</label>
-            <div className="relative">
-              <span className="absolute start-3.5 top-1/2 -translate-y-1/2 text-[#98ABEE]">
-                <Mail className="w-4 h-4" />
-              </span>
-              <input
-                id="auth-contact-input"
-                type="text"
-                value={contact}
-                onChange={(e) => setContact(e.target.value)}
-                placeholder="09123456789 یا email@site.com"
-                className="w-full bg-[#1D24CA]/30 border border-[#98ABEE]/30 rounded-xl ps-10 pe-4 py-3 text-xs text-white placeholder-[#F9E8C9]/40 focus:outline-none focus:border-[#1D24CA] transition-all"
-                required
-              />
-            </div>
-          </div>
-
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="w-full mt-2 bg-gradient-to-r from-[#1D24CA] to-[#1D24CA] hover:from-[#1D24CA] hover:to-[#201658] disabled:opacity-60 text-white py-3.5 rounded-xl text-xs font-black shadow-lg shadow-[#1D24CA]/30 transition-all flex items-center justify-center gap-2 cursor-pointer"
-          >
-            {isSubmitting ? (
-              <>
-                <Loader2 className="w-4 h-4 animate-spin" />
-                <span>لطفاً صبر کنید...</span>
-              </>
-            ) : (
-              <>
-                <Check className="w-4 h-4" />
-                <span>{mode === 'signup' ? 'تکمیل ثبت‌نام و شروع یادگیری' : 'ورود به حساب کاربری'}</span>
-              </>
-            )}
-          </button>
-        </form>
-
-        <div className="mt-6 text-center">
-          <p className="text-[11px] text-[#F9E8C9]/60 flex items-center justify-center gap-1">
-            <Shield className="w-3.5 h-3.5 text-[#1D24CA]" />
-            <span>اطلاعات شما نزد ما کاملاً محفوظ و امن است.</span>
+          <h2 className="text-2xl font-black">
+            {isRegister ? 'ثبت‌نام در بهشت پرامپت' : 'ورود به حساب کاربری'}
+          </h2>
+          <p className="text-xs text-[#F9E8C9]/70">
+            با وارد کردن شماره تلفن خود به دنیای هوش مصنوعی و دوره‌ها متصل شوید. (مدیر با شماره 09934814801 وارد پنل مدیریت می‌شود)
           </p>
         </div>
 
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-xs font-bold text-[#F9E8C9] mb-1.5 flex items-center gap-1.5">
+              <Phone className="w-3.5 h-3.5 text-[#1D24CA]" />
+              شماره تلفن همراه (اجباری)
+            </label>
+            <input 
+              type="text" 
+              required
+              placeholder="مثال: 09934814801 یا 09123456789"
+              value={phone}
+              onChange={(e) => { setPhone(e.target.value); setError(''); }}
+              className="w-full bg-[#1A1145] border border-[#98ABEE]/40 rounded-xl px-4 py-3 text-white placeholder-[#F9E8C9]/30 text-sm focus:outline-none focus:border-[#1D24CA] transition-colors"
+            />
+          </div>
+
+          {isRegister && (
+            <>
+              <div>
+                <label className="block text-xs font-bold text-[#F9E8C9] mb-1.5 flex items-center gap-1.5">
+                  <User className="w-3.5 h-3.5 text-[#1D24CA]" />
+                  نام و نام خانوادگی
+                </label>
+                <input 
+                  type="text" 
+                  placeholder="مثال: راحیل احمدی"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="w-full bg-[#1A1145] border border-[#98ABEE]/40 rounded-xl px-4 py-3 text-white placeholder-[#F9E8C9]/30 text-sm focus:outline-none focus:border-[#1D24CA] transition-colors"
+                />
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-[#F9E8C9] mb-1.5 flex items-center gap-1.5">
+                    <Calendar className="w-3.5 h-3.5 text-[#1D24CA]" />
+                    سن
+                  </label>
+                  <input 
+                    type="number" 
+                    min="10" 
+                    max="99"
+                    value={age}
+                    onChange={(e) => setAge(e.target.value)}
+                    className="w-full bg-[#1A1145] border border-[#98ABEE]/40 rounded-xl px-4 py-3 text-white placeholder-[#F9E8C9]/30 text-sm focus:outline-none focus:border-[#1D24CA] transition-colors"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-[#F9E8C9] mb-1.5 flex items-center gap-1.5">
+                    <Mail className="w-3.5 h-3.5 text-[#1D24CA]" />
+                    ایمیل (اختیاری)
+                  </label>
+                  <input 
+                    type="email" 
+                    placeholder="rahil@prompt.ir"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="w-full bg-[#1A1145] border border-[#98ABEE]/40 rounded-xl px-4 py-3 text-white placeholder-[#F9E8C9]/30 text-sm focus:outline-none focus:border-[#1D24CA] transition-colors"
+                  />
+                </div>
+              </div>
+            </>
+          )}
+
+          {error && (
+            <p className="text-xs text-rose-400 font-bold bg-rose-500/10 border border-rose-500/30 p-2.5 rounded-xl">
+              {error}
+            </p>
+          )}
+
+          <button 
+            type="submit"
+            className="w-full min-h-12 bg-gradient-to-r from-[#1D24CA] to-[#98ABEE] text-[#201658] font-black rounded-xl shadow-lg hover:opacity-95 transition-all flex items-center justify-center gap-2 text-sm"
+          >
+            <Sparkles className="w-4 h-4" />
+            {isRegister ? 'تکمیل ثبت‌نام و ورود' : 'ورود به حساب کاربری'}
+          </button>
+        </form>
+
+        <div className="text-center pt-2 border-t border-[#98ABEE]/20">
+          <button 
+            type="button"
+            onClick={() => setIsRegister(!isRegister)}
+            className="text-xs text-[#98ABEE] hover:underline font-bold"
+          >
+            {isRegister ? 'حساب کاربری دارید؟ ورود کنید' : 'حساب ندارید؟ همین حالا ثبت‌نام کنید'}
+          </button>
+        </div>
       </div>
     </div>
   );
-}
+};
