@@ -29,10 +29,10 @@ export const PricingView: React.FC<PricingViewProps> = ({ currentPlan, onSelectP
     },
     {
       id: 'pro',
-      name: 'حرفه‌ای پرو (راحیل)',
+      name: 'حرفه‌ای پرو',
       priceMonthly: 299000,
       priceYearly: 2800000,
-      badge: 'پیشنهاد ویژه راحیل ⭐',
+      badge: 'پیشنهاد ویژه ⭐',
       description: 'مناسب برای علاقه‌مندان به طراحی مد و استایل گوچی با هوش مصنوعی',
       features: [
         'پرامپت نامحدود در جادوگر پیشرفته',
@@ -143,9 +143,6 @@ export const PricingView: React.FC<PricingViewProps> = ({ currentPlan, onSelectP
 
               <div className="space-y-4">
                 <div>
-                  <span className="text-[10px] text-[#F9E8C9] font-bold bg-[#201658]/60 px-2.5 py-1 rounded-lg border border-[#1D24CA]/30">
-                    {plan.badge}
-                  </span>
                   <h3 className="text-lg font-black text-white mt-2">{plan.name}</h3>
                   <p className="text-[11px] text-[#F9E8C9]/70 mt-1 min-h-[32px]">{plan.description}</p>
                 </div>
