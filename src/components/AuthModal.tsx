@@ -63,30 +63,33 @@ export function AuthModal({ isOpen, onClose, mode: initialMode, onSuccess }: Aut
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const cleanContact = contact.trim();
-    if (cleanContact === '09934814801') {
-      // Admin bypass
+    const cleanName = name.trim();
+
+    if (mode === 'login') {
+      if (!cleanContact) {
+        setError('لطفاً شماره تماس یا ایمیل خود را وارد کنید.');
+        return;
+      }
       setError('');
       setIsSubmitting(true);
       setTimeout(() => {
         setIsSubmitting(false);
-        onSuccess({ name: name.trim() || 'مدیر سیستم (راحیل)', age: '۲۰', contact: cleanContact });
+        onSuccess({ name: cleanName || (cleanContact === '09934814801' ? 'مدیر سیستم (راحیل)' : 'کاربر گرامی'), age: '۲۰', contact: cleanContact });
         onClose();
-      }, 500);
+      }, 400);
       return;
     }
 
-    if (!name.trim()) {
+    if (!cleanName) {
       setError('لطفاً نام و نام خانوادگی خود را وارد کنید.');
       return;
     }
-    if (mode === 'signup') {
-      if (!age.trim() || isNaN(Number(age))) {
-        setError('لطفاً سن خود را به عدد وارد کنید.');
-        return;
-      }
+    if (!age.trim() || isNaN(Number(age))) {
+      setError('لطفاً سن خود را به عدد وارد کنید.');
+      return;
     }
     if (!cleanContact) {
-      setError('لطفاً ایمیل یا شماره تماس خود را وارد کنید.');
+      setError('لطفاً شماره تماس یا ایمیل خود را وارد کنید.');
       return;
     }
 
@@ -95,9 +98,9 @@ export function AuthModal({ isOpen, onClose, mode: initialMode, onSuccess }: Aut
 
     setTimeout(() => {
       setIsSubmitting(false);
-      onSuccess({ name: name.trim(), age: age.trim() || '۱۶', contact: cleanContact });
+      onSuccess({ name: cleanName, age: age.trim() || '۱۶', contact: cleanContact });
       onClose();
-    }, 600);
+    }, 400);
   };
 
   return (
