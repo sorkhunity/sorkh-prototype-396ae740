@@ -1,9 +1,5 @@
 import React from 'react';
 
-export type CourseCategory = 'programming' | 'design' | 'business' | 'languages';
-export type PlanType = 'free' | 'pro' | 'vip';
-export type UserRole = 'user' | 'admin';
-
 export interface Course {
   id: string;
   title: string;
@@ -12,7 +8,7 @@ export interface Course {
   lessonsCount: number;
   duration: string;
   progress: number;
-  category: CourseCategory;
+  category: string;
 }
 
 export interface PromptItem {
@@ -29,9 +25,9 @@ export interface UserProfile {
   phone: string;
   email: string;
   age: number;
-  plan: PlanType;
+  plan: string;
   streak: number;
-  role: UserRole;
+  role: 'user' | 'admin';
   registeredAt: string;
   currentCourse?: string;
   courseProgress?: number;
