@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Sparkles, BookOpen, Layers, Bookmark, Crown, Play, LogIn, UserPlus } from 'lucide-react';
+import { Sparkles, BookOpen, Layers, Bookmark, Crown, Play, LogIn, UserPlus, User } from 'lucide-react';
 import { initialCourses, initialPrompts } from './data/mockData';
 import { PromptWizard } from './components/PromptWizard';
 import { CourseCatalog } from './components/CourseCatalog';
