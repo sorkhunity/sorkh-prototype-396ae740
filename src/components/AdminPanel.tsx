@@ -6,7 +6,7 @@ interface AdminPanelProps {
   currentUser: UserProfile;
 }
 
-export const AdminPanel: React.FC<AdminPanelProps> = ({ currentUser = {} }) => {
+export const AdminPanel: React.FC<AdminPanelProps> = ({ currentUser = {} as UserProfile }) => {
   const [users, setUsers] = useState<UserProfile[]>([]);
 
   const loadUsers = () => {
