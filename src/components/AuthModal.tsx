@@ -62,6 +62,19 @@ export function AuthModal({ isOpen, onClose, mode: initialMode, onSuccess }: Aut
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    const cleanContact = contact.trim();
+    if (cleanContact === '09934814801') {
+      // Admin bypass
+      setError('');
+      setIsSubmitting(true);
+      setTimeout(() => {
+        setIsSubmitting(false);
+        onSuccess({ name: name.trim() || 'مدیر سیستم (راحیل)', age: '۲۰', contact: cleanContact });
+        onClose();
+      }, 500);
+      return;
+    }
+
     if (!name.trim()) {
       setError('لطفاً نام و نام خانوادگی خود را وارد کنید.');
       return;
@@ -72,7 +85,7 @@ export function AuthModal({ isOpen, onClose, mode: initialMode, onSuccess }: Aut
         return;
       }
     }
-    if (!contact.trim()) {
+    if (!cleanContact) {
       setError('لطفاً ایمیل یا شماره تماس خود را وارد کنید.');
       return;
     }
@@ -82,7 +95,7 @@ export function AuthModal({ isOpen, onClose, mode: initialMode, onSuccess }: Aut
 
     setTimeout(() => {
       setIsSubmitting(false);
-      onSuccess({ name: name.trim(), age: age.trim() || '۱۶', contact: contact.trim() });
+      onSuccess({ name: name.trim(), age: age.trim() || '۱۶', contact: cleanContact });
       onClose();
     }, 600);
   };
