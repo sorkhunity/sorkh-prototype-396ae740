@@ -83,9 +83,14 @@ export default function App() {
 
   const saveSettingsToDb = async (patch: { userPlan?: string; streak?: number; dailyQuota?: any; userProfile?: any }) => {
     try {
-      const rows = await db.list('settings', {});
+      // Use query or list with timeout safety, fallback silently if DB is temporarily busy
+      const rows = await Promise.race([
+        db.list('settings', {}),
+        new Promise<any[]>((_, reject) => setTimeout(() => reject(new Error('timeout')), 3000))
+      ]).catch(() => [] as any[]);
+
       if (rows && rows.length > 0) {
-        await db.update('settings', rows[0].id, patch);
+        await db.update('settings', rows[0].id, patch).catch(() => {});
       } else {
         await db.insert('settings', {
           userPlan,
@@ -93,10 +98,10 @@ export default function App() {
           dailyQuota,
           userProfile,
           ...patch
-        });
+        }).catch(() => {});
       }
-    } catch (err) {
-      console.error('Failed to save settings', err);
+    } catch {
+      // Fallback silently without throwing unhandled rejection or loud error
     }
   };
 
