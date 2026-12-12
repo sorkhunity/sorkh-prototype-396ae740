@@ -276,7 +276,6 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-8 mt-2">
           <OrganizationRequestPanel business="پلتفرم ساخت پرامپت برای ساخت تصویر با هوش مصنوعی" />
         </div>
-        <OrganizationServices />
       </header>
 
       <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-8 space-y-8">
@@ -364,8 +363,48 @@ export default function App() {
         })}
       </div>
 
-      <footer className="border-t border-[#98ABEE]/20 py-6 text-center text-xs text-[#F9E8C9]/60 bg-[#201658]/60">
-        <p>بهشت پرامپت (Behesht Prompt) • پلتفرم تخصصی هوش مصنوعی برای نوجوانان عزیز ایران 🌸</p>
+      <footer className="border-t border-[#98ABEE]/30 bg-[#1D24CA]/30 backdrop-blur-md pt-12 pb-8 mt-12 text-[#F9E8C9]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-8">
+          
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div className="space-y-3 md:col-span-1">
+              <div className="flex items-center gap-3">
+                <img src={userImage1} alt="بهشت پرامپت" className="w-10 h-10 rounded-2xl shadow-lg object-contain" />
+                <h3 className="text-base font-black text-white">بهشت پرامپت</h3>
+              </div>
+              <p className="text-xs text-[#F9E8C9]/80 leading-relaxed">
+                پلتفرم پیشرفته تبدیل ایده‌های ذهنی نوجوانان عزیز ایران به پرامپت‌های مهندسی‌شده و تصاویر خیره‌کننده با هوش مصنوعی.
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              <h4 className="text-sm font-bold text-white border-s-2 border-[#98ABEE] ps-2">دسترسی سریع</h4>
+              <ul className="space-y-2 text-xs">
+                <li><button onClick={() => navigateTo('dashboard')} className="hover:text-white transition-colors">داشبورد هوشمند</button></li>
+                <li><button onClick={() => navigateTo('wizard')} className="hover:text-white transition-colors">جادوگر پرامپت</button></li>
+                <li><button onClick={() => navigateTo('courses')} className="hover:text-white transition-colors">کاتالوگ دوره‌ها</button></li>
+                <li><button onClick={() => navigateTo('gallery')} className="hover:text-white transition-colors">گالری پرامپت‌ها</button></li>
+                <li><button onClick={() => navigateTo('pricing')} className="hover:text-white transition-colors">تعرفه‌ها و ارتقا</button></li>
+              </ul>
+            </div>
+
+            <div className="space-y-3 md:col-span-2">
+              <h4 className="text-sm font-bold text-white border-s-2 border-[#98ABEE] ps-2">خدمات و همکاری‌های سازمانی</h4>
+              <div className="bg-[#201658]/60 p-4 rounded-2xl border border-[#98ABEE]/20">
+                <OrganizationServices />
+              </div>
+            </div>
+          </div>
+
+          <div className="border-t border-[#98ABEE]/20 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#F9E8C9]/70 gap-4">
+            <p>تمامی حقوق محفوظ است • بهشت پرامپت (Behesht Prompt) © ۱۴۰۳</p>
+            <div className="flex items-center gap-4">
+              <span className="bg-[#98ABEE]/20 px-3 py-1 rounded-full text-[11px] font-bold text-white">نسخه نوجوانان و جوانان</span>
+              <span className="text-[#98ABEE]">🌸 طراحی شده با هوش مصنوعی</span>
+            </div>
+          </div>
+
+        </div>
       </footer>
 
     </div>
