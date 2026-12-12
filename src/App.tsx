@@ -31,6 +31,75 @@ export default function App() {
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<'login' | 'signup'>('login');
 
+  // Load and save data with db
+  useEffect(() => {
+    let isMounted = true;
+    async function loadData() {
+      try {
+        const pRows = await db.list('prompts', { order: { field: 'created_at', dir: 'desc' } });
+        if (isMounted && pRows && pRows.length > 0) {
+          setPrompts(pRows);
+        } else if (isMounted) {
+          // Seed initial prompts into db if empty
+          for (const ip of initialPrompts) {
+            await db.insert('prompts', {
+              rawIdea: ip.rawIdea,
+              englishPrompt: ip.englishPrompt,
+              tags: ip.tags,
+              category: ip.category,
+              createdAt: ip.createdAt
+            }).catch(() => {});
+          }
+          const seeded = await db.list('prompts', { order: { field: 'created_at', dir: 'desc' } });
+          if (isMounted && seeded && seeded.length > 0) setPrompts(seeded);
+        }
+
+        const settingsRows = await db.list('settings', {});
+        if (isMounted && settingsRows && settingsRows.length > 0) {
+          const s = settingsRows[0];
+          if (s.userPlan) setUserPlan(s.userPlan);
+          if (s.streak !== undefined) setStreak(s.streak);
+          if (s.dailyQuota) setDailyQuota(s.dailyQuota);
+          if (s.userProfile) setUserProfile(s.userProfile);
+        }
+      } catch (err) {
+        console.error('Failed to load from db', err);
+      }
+    }
+    loadData();
+
+    const unsubPrompts = db.subscribe('prompts', async () => {
+      try {
+        const updated = await db.list('prompts', { order: { field: 'created_at', dir: 'desc' } });
+        if (isMounted && updated) setPrompts(updated);
+      } catch {}
+    });
+
+    return () => {
+      isMounted = false;
+      unsubPrompts();
+    };
+  }, []);
+
+  const saveSettingsToDb = async (patch: { userPlan?: string; streak?: number; dailyQuota?: any; userProfile?: any }) => {
+    try {
+      const rows = await db.list('settings', {});
+      if (rows && rows.length > 0) {
+        await db.update('settings', rows[0].id, patch);
+      } else {
+        await db.insert('settings', {
+          userPlan,
+          streak,
+          dailyQuota,
+          userProfile,
+          ...patch
+        });
+      }
+    } catch (err) {
+      console.error('Failed to save settings', err);
+    }
+  };
+
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#/', '');
@@ -59,21 +128,42 @@ export default function App() {
     }, 3500);
   };
 
-  const handleSavePrompt = (newPrompt: { rawIdea: string; englishPrompt: string; tags: string[]; category?: string }) => {
-    const created = {
-      id: `prompt-${Date.now()}`,
-      rawIdea: newPrompt.rawIdea,
-      englishPrompt: newPrompt.englishPrompt,
-      tags: newPrompt.tags,
-      category: newPrompt.category || 'مد و استایل گوچی',
-      createdAt: 'امروز'
-    };
-    setPrompts([created, ...prompts]);
-    setDailyQuota(prev => ({ ...prev, used: prev.used + 1 }));
-    showToast('پرامپت مهندسی‌شده با موفقیت در گالری شخصی ذخیره شد! ✨');
+  const handleSavePrompt = async (newPrompt: { rawIdea: string; englishPrompt: string; tags: string[]; category?: string }) => {
+    try {
+      const created = await db.insert('prompts', {
+        rawIdea: newPrompt.rawIdea,
+        englishPrompt: newPrompt.englishPrompt,
+        tags: newPrompt.tags,
+        category: newPrompt.category || 'مد و استایل گوچی',
+        createdAt: 'امروز'
+      });
+      setPrompts(prev => [created, ...prev]);
+      const newUsed = dailyQuota.used + 1;
+      setDailyQuota(prev => ({ ...prev, used: newUsed }));
+      await saveSettingsToDb({ dailyQuota: { ...dailyQuota, used: newUsed } });
+      showToast('پرامپت مهندسی‌شده با موفقیت در دیتابیس ذخیره شد! ✨');
+    } catch (err) {
+      console.error('Error saving prompt:', err);
+      // Fallback local state update
+      const localCreated = {
+        id: `prompt-${Date.now()}`,
+        rawIdea: newPrompt.rawIdea,
+        englishPrompt: newPrompt.englishPrompt,
+        tags: newPrompt.tags,
+        category: newPrompt.category || 'مد و استایل گوچی',
+        createdAt: 'امروز'
+      };
+      setPrompts([localCreated, ...prompts]);
+      showToast('پرامپت در گالری ذخیره شد! ✨');
+    }
   };
 
-  const handleDeletePrompt = (id: string) => {
+  const handleDeletePrompt = async (id: string) => {
+    try {
+      await db.remove('prompts', id);
+    } catch (err) {
+      console.error('Error deleting from db:', err);
+    }
     setPrompts(prompts.filter(p => p.id !== id));
     showToast('پرامپت با موفقیت از گالری حذف شد.');
   };
@@ -83,14 +173,16 @@ export default function App() {
     navigateTo('player');
   };
 
-  const handleSelectPlan = (planName: string, price: number) => {
+  const handleSelectPlan = async (planName: string, price: number) => {
     setUserPlan(planName);
-    showToast(`اشتراک ${planName} با موفقیت فعال شد! 🎉`);
+    await saveSettingsToDb({ userPlan: planName });
+    showToast(`اشتراک ${planName} با موفقیت در دیتابیس فعال شد! 🎉`);
   };
 
-  const handleAuthSuccess = (data: { name: string; age: string; contact: string }) => {
+  const handleAuthSuccess = async (data: { name: string; age: string; contact: string }) => {
     setUserProfile(data);
-    showToast(`خوش آمدید، ${data.name}! اطلاعات شما ثبت شد. ✨`);
+    await saveSettingsToDb({ userProfile: data });
+    showToast(`خوش آمدید، ${data.name}! اطلاعات شما در دیتابیس ثبت شد. ✨`);
   };
 
   return (
