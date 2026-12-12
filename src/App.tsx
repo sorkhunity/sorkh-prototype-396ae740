@@ -122,7 +122,7 @@ export default function App() {
       id: 'c1',
       title: 'مبانی پرامپت‌نویسی جادویی',
       description: 'یاد بگیرید چطور دقیقاً آنچه در فکر دارید را به هوش مصنوعی بگویید تا تصاویر شگفت‌انگیز خلق کند.',
-      coverImage: '/__l5e/assets-v1/459d47c5-f16d-4fab-a010-5ab0d6e5f8eb/prototype-education.jpg',
+      coverImage: '/__l5e/assets-v1/98d8ffa5-5795-43d1-9483-36cf17ba7406/prototype-tech.jpg',
       lessonsCount: 6,
       duration: '۴۵ دقیقه',
       progress: 65,
@@ -132,7 +132,7 @@ export default function App() {
       id: 'c2',
       title: 'هنر دیجیتال و طراحی کاراکتر فانتزی',
       description: 'ساخت کاراکترهای چیبی، انیمه‌ای و فانتزی با دستورات پیشرفته در ابزارهای تصویرساز.',
-      coverImage: '/__l5e/assets-v1/459d47c5-f16d-4fab-a010-5ab0d6e5f8eb/prototype-education.jpg',
+      coverImage: '/__l5e/assets-v1/e33ea179-28ee-4230-9593-46dad3da3cf3/prototype-kids.jpg',
       lessonsCount: 8,
       duration: '۶۰ دقیقه',
       progress: 20,
@@ -157,7 +157,7 @@ export default function App() {
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#1D24CA] to-[#98ABEE] flex items-center justify-center text-white font-black shadow-md border border-[#98ABEE]/40 overflow-hidden">
             <img 
-              src="/__l5e/assets-v1/459d47c5-f16d-4fab-a010-5ab0d6e5f8eb/prototype-education.jpg" 
+              src="/__l5e/assets-v1/e33ea179-28ee-4230-9593-46dad3da3cf3/prototype-kids.jpg" 
               alt="بهشت پرامپت" 
               className="w-full h-full object-cover"
             />
@@ -288,16 +288,6 @@ export default function App() {
         {activeTab === 'admin' ? (
           <AdminPanel currentUser={currentUser || { id: 'guest', name: 'مهمان', phone: '', email: '', age: 16, plan: 'رایگان', streak: 0, role: 'user', registeredAt: new Date().toISOString() }} />
         ) : activeTab === 'courses' ? (
-          <CourseCatalog 
-            courses={mockCourses}
-            onSelectCourse={setSelectedCourse}
-            userPlan={user?.plan || 'free'}
-            onUpgradeClick={() => {
-              setActiveTab('pricing');
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-          />
-        ) :
           <CourseCatalog 
             courses={coursesList} 
             onSelectCourse={(c) => {
@@ -532,7 +522,7 @@ export default function App() {
                 <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-3xl bg-gradient-to-tr from-[#1D24CA] to-[#98ABEE] p-1 shadow-xl flex items-center justify-center shrink-0">
                   <div className="w-full h-full rounded-[22px] bg-[#201658] overflow-hidden relative flex items-center justify-center">
                     <img 
-                      src="/__l5e/assets-v1/459d47c5-f16d-4fab-a010-5ab0d6e5f8eb/prototype-education.jpg" 
+                      src="/__l5e/assets-v1/e33ea179-28ee-4230-9593-46dad3da3cf3/prototype-kids.jpg" 
                       alt="گربه چیبی پیکسلی" 
                       className="w-full h-full object-cover opacity-90 hover:scale-110 transition-transform duration-300"
                     />
@@ -658,8 +648,7 @@ export default function App() {
       <AuthModal 
         isOpen={authModalOpen}
         onClose={() => setAuthModalOpen(false)}
-        initialMode={authMode}
-        onSuccess={handleLoginSuccess}
+        onLogin={handleLoginSuccess}
       />
     </div>
   );
